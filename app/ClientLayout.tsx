@@ -4,7 +4,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FuturisticBackground } from "@/components/FuturisticBackground";
-import { JarvisLoader } from "@/components/JarvisLoader";
 import { useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { usePathname } from "next/navigation";
@@ -23,15 +22,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      {/* Boot Loader Overlay */}
-      <JarvisLoader />
-
-      {/* Dynamic Background */}
+      {/* Dynamic Minimal Ambient Background */}
       <FuturisticBackground />
 
       {/* Global Reading/Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary to-accent z-[100] origin-[0%]"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-purple-400 to-accent z-[100] origin-[0%]"
         style={{ scaleX }}
       />
 
@@ -46,9 +42,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <main className="flex-1 relative z-10">
         <motion.div
           key={pathname}
-          initial={{ opacity: 0, y: 6 }}
+          initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
         >
           {children}
         </motion.div>
