@@ -127,7 +127,7 @@ export function JarvisLoader() {
             <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
           </div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Lelixn Neural Terminal</span>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Lelin Panda Terminal</span>
         </div>
 
         {/* Center: Running Bot & Concentric Scanner Loops */}
@@ -189,10 +189,10 @@ export function JarvisLoader() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-white/[0.05] pt-4">
             <div className="flex flex-col items-center md:items-start gap-1">
               <span className="pixel-font text-[14px] text-white tracking-widest leading-none">
-                LELIXN
+                LELIN PANDA
               </span>
               <span className="text-[9px] text-slate-500 uppercase tracking-widest mt-1">
-                SYSTEM INTERRUPT REGISTERED
+                PORTFOLIO LOADING
               </span>
             </div>
 

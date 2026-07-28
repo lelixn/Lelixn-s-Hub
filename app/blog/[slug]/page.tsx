@@ -18,7 +18,7 @@ export default function BlogPostPage() {
       const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
       if (!slug) return;
 
-      const livePosts = await fetchHashnodePosts("lelixn");
+      const livePosts = await fetchHashnodePosts("lelienpanda");
       const found = livePosts.find((p) => p.slug === slug);
       if (found) {
         setPost(found);

@@ -152,7 +152,7 @@ export default function NowPage() {
                 <div className="space-y-2 border-b border-white/[0.03] pb-4">
                   <div className="flex justify-between">
                     <span className="text-slate-600">SESSION:</span>
-                    <span className="text-white font-semibold">LELIXN-MAIN</span>
+                    <span className="text-white font-semibold">LELIN-PANDA</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">IDE:</span>
