@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { SpotlightCard } from "@/components/SpotlightCard";
 import { motion } from "framer-motion";
 import { PROJECTS } from "@/content/projects";
 import { BLOG_POSTS } from "@/content/blog";
@@ -11,8 +10,10 @@ import { DeveloperProfileCard } from "@/components/DeveloperProfileCard";
 import { AboutSection } from "@/components/AboutSection";
 import { ResumeCardPreview } from "@/components/ResumeCardPreview";
 import { ResumeExplorer } from "@/components/resume/ResumeExplorer";
-import { DEVELOPER_CONFIG } from "@/config/developer";
-import { FileText, ArrowRight, Mail } from "lucide-react";
+import { GithubWidget } from "@/components/GithubWidget";
+import { PROFILE_CONFIG } from "@/config/profile";
+import { SOCIAL_CONFIG } from "@/config/social";
+import { FileText, ArrowRight, Mail, ExternalLink, Code2, Terminal } from "lucide-react";
 
 // Reliable SVG Icons
 const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
@@ -32,18 +33,18 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
+      staggerChildren: 0.08,
+      delayChildren: 0.04,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 15 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" as const },
+    transition: { duration: 0.35, ease: "easeOut" as const },
   },
 };
 
@@ -51,98 +52,99 @@ export default function Home() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
+    <div className="py-10 md:py-16 px-4 sm:px-6 lg:px-8">
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="max-w-6xl mx-auto space-y-28 md:space-y-36"
+        className="max-w-6xl mx-auto space-y-20 md:space-y-28"
       >
-        {/* NEW HERO SECTION: Clean 2-Column Layout */}
-        <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* HERO SECTION: Clean Swiss 2-Column Layout */}
+        <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Column: Professional Introduction */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Left Column: Technical Introduction */}
+          <div className="lg:col-span-6 space-y-5">
+            
             {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-medium tracking-wide">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Available for Opportunities
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-border bg-muted/40 text-foreground text-xs font-tech">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              {PROFILE_CONFIG.status}
             </div>
             
-            <div className="space-y-2">
-              <span className="text-sm font-mono text-slate-400 uppercase tracking-widest block font-medium">
-                Hello, I'm
+            <div className="space-y-1.5">
+              <span className="text-xs font-tech text-muted-foreground uppercase tracking-widest block font-medium">
+                Software Engineer
               </span>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                {DEVELOPER_CONFIG.name}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-tight">
+                {PROFILE_CONFIG.name}
               </h1>
-              <p className="text-xl sm:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-300 to-accent">
-                {DEVELOPER_CONFIG.role}
+              <p className="text-lg sm:text-xl font-semibold text-muted-foreground font-tech">
+                {PROFILE_CONFIG.role}
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-200 tracking-tight leading-snug font-sans">
-              Building high-performance web applications and scalable backend systems.
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-snug font-sans">
+              {PROFILE_CONFIG.headline}
             </h2>
             
-            <p className="text-base text-slate-400 leading-relaxed font-light">
-              Software engineer focused on clean architecture, type safety, and modern user experiences. Experienced in React, TypeScript, Node.js, and Spring Boot API ecosystems.
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans font-light">
+              {PROFILE_CONFIG.shortSummary}
             </p>
             
-            {/* CTAs & Social Links */}
-            <div className="space-y-4 pt-2">
+            {/* Primary Action Buttons */}
+            <div className="space-y-3 pt-2">
               <div className="flex flex-wrap items-center gap-3">
                 <Button
                   size="lg"
                   onClick={() => setIsResumeOpen(true)}
-                  className="rounded-xl bg-gradient-to-r from-primary via-purple-600 to-accent text-white hover:opacity-95 transition-all duration-200 flex items-center gap-2 text-sm font-semibold shadow-lg shadow-primary/20 cursor-pointer"
+                  className="rounded-lg bg-foreground text-background hover:opacity-90 font-tech font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Open Resume</span>
                 </Button>
 
-                <Button asChild size="lg" variant="outline" className="rounded-xl border-white/10 hover:bg-white/[0.05] text-slate-200">
+                <Button asChild size="lg" variant="outline" className="rounded-lg border-border hover:bg-muted font-tech text-xs font-bold text-foreground">
                   <Link href="/projects" className="flex items-center gap-2 no-underline">
-                    <span>Explore Projects</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400" />
+                    <span>View Projects</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                   </Link>
                 </Button>
 
-                <Button asChild size="lg" variant="ghost" className="rounded-xl text-slate-400 hover:text-white">
+                <Button asChild size="lg" variant="ghost" className="rounded-lg text-muted-foreground hover:text-foreground font-tech text-xs">
                   <Link href="/contact" className="no-underline">
-                    Contact Me
+                    Contact
                   </Link>
                 </Button>
               </div>
 
               {/* Social Link Chips */}
-              <div className="flex items-center gap-3 pt-2 text-xs text-slate-400">
-                <span className="font-mono text-[10px] text-slate-500 uppercase tracking-widest">Connect:</span>
+              <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground font-tech">
+                <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Connect:</span>
                 <a
-                  href={DEVELOPER_CONFIG.githubUrl}
+                  href={SOCIAL_CONFIG.github.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-white transition-colors no-underline"
+                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
                 >
-                  <GithubIcon className="w-3.5 h-3.5" />
+                  <GithubIcon className="w-3.5 h-3.5 text-foreground" />
                   <span>GitHub</span>
                 </a>
                 <span>•</span>
                 <a
-                  href={DEVELOPER_CONFIG.linkedinUrl}
+                  href={SOCIAL_CONFIG.linkedin.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-white transition-colors no-underline"
+                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
                 >
-                  <LinkedinIcon className="w-3.5 h-3.5" />
+                  <LinkedinIcon className="w-3.5 h-3.5 text-foreground" />
                   <span>LinkedIn</span>
                 </a>
                 <span>•</span>
                 <a
-                  href={`mailto:${DEVELOPER_CONFIG.email}`}
-                  className="flex items-center gap-1.5 hover:text-white transition-colors no-underline"
+                  href={`mailto:${SOCIAL_CONFIG.email}`}
+                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-3.5 h-3.5 text-foreground" />
                   <span>Email</span>
                 </a>
               </div>
@@ -155,7 +157,12 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* EDITORIAL ABOUT SECTION (Immediately below Hero) */}
+        {/* REAL GITHUB INTEGRATION WIDGET */}
+        <motion.section variants={itemVariants}>
+          <GithubWidget />
+        </motion.section>
+
+        {/* EDITORIAL ABOUT SECTION */}
         <motion.section variants={itemVariants}>
           <AboutSection />
         </motion.section>
@@ -166,92 +173,127 @@ export default function Home() {
         </motion.section>
 
         {/* FEATURED PROJECTS SECTION */}
-        <motion.section variants={itemVariants} className="space-y-8">
-          <div className="flex items-end justify-between border-b border-white/[0.08] pb-4">
+        <motion.section variants={itemVariants} className="space-y-6">
+          <div className="flex items-end justify-between border-b border-border pb-3">
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Featured Work</h2>
-              <p className="text-sm text-slate-400">Selected software engineering projects</p>
+              <h2 className="text-2xl font-bold text-foreground tracking-tight font-sans">Featured Work</h2>
+              <p className="text-xs text-muted-foreground font-tech">Real software engineering projects with technical case studies</p>
             </div>
-            <Button variant="ghost" asChild className="hover:text-primary transition-colors text-xs font-semibold">
+            <Button variant="ghost" asChild className="hover:text-foreground transition-colors text-xs font-tech font-bold">
               <Link href="/projects" className="no-underline">View All Projects &rarr;</Link>
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PROJECTS.map((project) => (
-              <SpotlightCard
+              <div
                 key={project.id}
-                spotlightColor="rgba(139, 92, 246, 0.12)"
-                className="hover:scale-[1.005] transition-transform duration-300"
-                innerClassName="p-0"
+                className="rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
               >
-                <Link href={`/projects/${project.slug}`} className="block h-full group/card no-underline text-foreground">
-                  <div className="relative overflow-hidden h-60 w-full">
+                <div>
+                  <div className="relative overflow-hidden h-52 w-full border-b border-border bg-muted">
                     <img
                       src={project.coverImage}
                       alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-102"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090619] via-[#090619]/40 to-transparent" />
-                    
-                    <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-                      <span className="bg-primary/80 border border-primary/20 text-white text-[10px] px-3 py-1 rounded-full font-semibold uppercase tracking-wider backdrop-blur-md">
+                    <div className="absolute top-3 left-3 flex gap-2 font-tech">
+                      <span className="bg-background/90 border border-border text-foreground text-[10px] px-2.5 py-0.5 rounded font-bold uppercase">
                         {project.category}
                       </span>
-                      <span className="bg-slate-900/80 border border-slate-700 text-slate-300 text-[10px] px-3 py-1 rounded-full font-semibold uppercase tracking-wider backdrop-blur-md">
+                      <span className="bg-background/90 border border-border text-muted-foreground text-[10px] px-2.5 py-0.5 rounded font-bold">
                         {project.year}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-6 space-y-3">
-                    <h3 className="text-xl font-bold text-white group-hover/card:text-primary transition-colors">{project.title}</h3>
-                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">{project.elevatorPitch}</p>
-                    
-                    <div className="flex flex-wrap gap-1.5 pt-2">
+                  <div className="p-5 space-y-2.5">
+                    <h3 className="text-lg font-bold text-foreground tracking-tight group-hover:underline">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-sans font-light">
+                      {project.elevatorPitch}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1 pt-2 font-tech">
                       {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="bg-white/[0.03] border border-white/[0.06] text-slate-400 text-[11px] px-2.5 py-1 rounded-md font-medium"
+                          className="bg-muted/50 border border-border text-muted-foreground text-[10px] px-2 py-0.5 rounded font-medium"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
-                </Link>
-              </SpotlightCard>
+                </div>
+
+                <div className="p-5 pt-0 flex items-center justify-between border-t border-border mt-3 text-xs font-tech">
+                  <div className="flex items-center gap-3">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>Source</span>
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Demo</span>
+                      </a>
+                    )}
+                  </div>
+
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="text-foreground hover:underline font-bold flex items-center gap-1 no-underline"
+                  >
+                    <span>Read Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
             ))}
           </div>
         </motion.section>
 
         {/* TECHNICAL WRITING SECTION */}
-        <motion.section variants={itemVariants} className="space-y-8">
-          <div className="flex items-end justify-between border-b border-white/[0.08] pb-4">
+        <motion.section variants={itemVariants} className="space-y-6">
+          <div className="flex items-end justify-between border-b border-border pb-3">
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Technical Writing</h2>
-              <p className="text-sm text-slate-400">Articles on frontend engineering & system architecture</p>
+              <h2 className="text-2xl font-bold text-foreground tracking-tight font-sans">Engineering Notes</h2>
+              <p className="text-xs text-muted-foreground font-tech">Articles on frontend systems & backend architecture</p>
             </div>
-            <Button variant="ghost" asChild className="hover:text-primary transition-colors text-xs font-semibold">
+            <Button variant="ghost" asChild className="hover:text-foreground transition-colors text-xs font-tech font-bold">
               <Link href="/blog" className="no-underline">All Articles &rarr;</Link>
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {BLOG_POSTS.map((post) => (
-              <SpotlightCard key={post.id} spotlightColor="rgba(6, 182, 212, 0.1)">
-                <Link href={`/blog/${post.slug}`} className="block group/blog no-underline text-foreground space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-slate-500 font-mono">
-                    <span className="font-semibold text-primary">{post.category}</span>
+              <div key={post.id} className="p-5 rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200">
+                <Link href={`/blog/${post.slug}`} className="block no-underline space-y-2 group">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground font-tech">
+                    <span className="font-bold text-foreground">{post.category}</span>
                     <span>•</span>
                     <span>{post.date}</span>
                     <span>•</span>
                     <span>{post.readTime}</span>
                   </div>
-                  <h3 className="text-lg font-bold text-white group-hover/blog:text-primary transition-colors">{post.title}</h3>
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">{post.excerpt}</p>
+                  <h3 className="text-base font-bold text-foreground group-hover:underline">{post.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed font-sans font-light">{post.excerpt}</p>
                 </Link>
-              </SpotlightCard>
+              </div>
             ))}
           </div>
         </motion.section>

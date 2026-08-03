@@ -10,21 +10,22 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { DEVELOPER_CONFIG } from "@/config/developer";
+import { PROFILE_CONFIG } from "@/config/profile";
+import { RESUME_CONFIG } from "@/config/resume";
+import { SOCIAL_CONFIG } from "@/config/social";
 import {
   Mail,
   Download,
   Copy,
   Check,
   ExternalLink,
-  Briefcase,
-  Sparkles,
   User,
   FileText,
   Keyboard,
   ArrowRight,
   Code2,
   X,
+  Printer,
 } from "lucide-react";
 
 // Reliable SVG Icons
@@ -46,11 +47,11 @@ const LazyPdfViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full min-h-[480px] rounded-2xl border border-white/[0.08] bg-[#070415] flex flex-col items-center justify-center p-8 space-y-4 animate-pulse">
-        <div className="w-10 h-10 rounded-full border-2 border-primary/40 border-t-primary animate-spin" />
+      <div className="w-full h-full min-h-[480px] rounded-xl border border-border bg-card flex flex-col items-center justify-center p-8 space-y-4 animate-pulse">
+        <div className="w-8 h-8 rounded-full border-2 border-foreground border-t-transparent animate-spin" />
         <div className="text-center space-y-1">
-          <p className="text-sm font-bold text-white">Initializing Resume Viewer...</p>
-          <p className="text-xs text-slate-500 font-mono">Loading PDF Document</p>
+          <p className="text-sm font-bold text-foreground">Loading Resume Viewer...</p>
+          <p className="text-xs text-muted-foreground font-tech">Reading {RESUME_CONFIG.pdfPath}</p>
         </div>
       </div>
     ),
@@ -86,10 +87,10 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
         router.push("/contact");
       } else if (key === "g") {
         e.preventDefault();
-        window.open(DEVELOPER_CONFIG.githubUrl, "_blank");
+        window.open(SOCIAL_CONFIG.github.url, "_blank");
       } else if (key === "l") {
         e.preventDefault();
-        window.open(DEVELOPER_CONFIG.linkedinUrl, "_blank");
+        window.open(SOCIAL_CONFIG.linkedin.url, "_blank");
       }
     };
 
@@ -98,49 +99,53 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
   }, [isOpen, onClose, router]);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(DEVELOPER_CONFIG.email);
+    navigator.clipboard.writeText(SOCIAL_CONFIG.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/Lelien Resume.pdf";
-    link.download = "Lelien_Panda_Resume.pdf";
+    link.href = RESUME_CONFIG.pdfPath;
+    link.download = RESUME_CONFIG.downloadFileName;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
+  const handlePrint = () => {
+    window.open(RESUME_CONFIG.pdfPath, "_blank")?.print();
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={(open: boolean) => !open && onClose()}>
       <DialogContent
-        className="max-w-[96vw] lg:max-w-[1320px] w-full h-[94vh] max-h-[950px] p-0 bg-[#05030f]/95 border border-white/15 rounded-3xl shadow-2xl shadow-purple-950/60 flex flex-col overflow-hidden text-white backdrop-blur-2xl"
+        className="max-w-[96vw] lg:max-w-[1320px] w-full h-[94vh] max-h-[950px] p-0 bg-background border border-border rounded-xl shadow-2xl flex flex-col overflow-hidden text-foreground backdrop-blur-md"
       >
         {/* MODAL TOP HEADER */}
-        <div className="flex items-center justify-between px-6 py-4 bg-black/60 border-b border-white/[0.08] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/20 border border-primary/30 text-primary">
-              <FileText className="w-4.5 h-4.5" />
+            <div className="p-2 rounded-lg border border-border bg-muted text-foreground">
+              <FileText className="w-4 h-4" />
             </div>
             <div>
-              <DialogTitle className="text-base font-extrabold text-white flex items-center gap-2">
-                <span>{DEVELOPER_CONFIG.name} — Resume & Profile</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono uppercase font-bold">
-                  ● ATS Optimized PDF
+              <DialogTitle className="text-base font-bold text-foreground flex items-center gap-2 font-tech">
+                <span>{PROFILE_CONFIG.name} — Resume & Engineering Profile</span>
+                <span className="text-[10px] px-2 py-0.5 rounded border border-border bg-muted text-muted-foreground font-tech uppercase font-bold">
+                  ● ATS PDF Document
                 </span>
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-400 font-light">
-                Fullscreen resume reader with embedded navigation, direct links, and download controls.
+              <DialogDescription className="text-xs text-muted-foreground font-sans font-light">
+                Fullscreen resume explorer with sidebar summary, skills breakdown, and direct download.
               </DialogDescription>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">Press ESC to close</span>
+            <span className="text-[11px] font-tech text-muted-foreground hidden sm:inline">Press ESC to close</span>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors"
+              className="p-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               aria-label="Close resume viewer"
             >
               <X className="w-4 h-4" />
@@ -152,85 +157,90 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden min-h-0">
           
           {/* LEFT COLUMN: EMBEDDED PDF VIEWER */}
-          <div className="lg:col-span-8 p-3 sm:p-4 bg-[#03010a] flex flex-col h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08]">
-            <LazyPdfViewer pdfUrl="/Lelien Resume.pdf" downloadFileName="Lelien_Panda_Resume.pdf" />
+          <div className="lg:col-span-8 p-3 sm:p-4 bg-muted/20 flex flex-col h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-border">
+            <LazyPdfViewer pdfUrl={RESUME_CONFIG.pdfPath} downloadFileName={RESUME_CONFIG.downloadFileName} />
           </div>
 
           {/* RIGHT SIDEBAR COLUMN: PROFILE INFO & LINKS */}
-          <div className="lg:col-span-4 p-5 bg-[#070416]/95 overflow-y-auto space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-4 p-5 bg-card overflow-y-auto space-y-6 flex flex-col justify-between">
             <div className="space-y-6">
               
               {/* PROFILE CARD */}
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] space-y-3 relative overflow-hidden">
-                <div className="flex items-center gap-3.5">
-                  <div className="relative group/avatar flex-shrink-0">
-                    <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/20 shadow-md">
+              <div className="p-4 rounded-lg border border-border bg-muted/30 space-y-3 relative overflow-hidden">
+                <div className="flex items-center gap-3">
+                  <div className="relative flex-shrink-0">
+                    <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-border">
                       <Image
-                        src={DEVELOPER_CONFIG.profilePicture}
-                        alt={DEVELOPER_CONFIG.name}
+                        src={PROFILE_CONFIG.profilePicture}
+                        alt={PROFILE_CONFIG.name}
                         fill
-                        sizes="56px"
+                        sizes="48px"
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#080518]" />
+                    <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-card" />
                   </div>
 
                   <div className="space-y-0.5 min-w-0">
-                    <h3 className="text-base font-extrabold text-white truncate">{DEVELOPER_CONFIG.name}</h3>
-                    <p className="text-xs font-semibold text-primary">{DEVELOPER_CONFIG.role}</p>
-                    <p className="text-[11px] text-slate-400 font-mono truncate">{DEVELOPER_CONFIG.location}</p>
+                    <h3 className="text-sm font-bold text-foreground truncate">{PROFILE_CONFIG.name}</h3>
+                    <p className="text-xs font-semibold text-muted-foreground">{PROFILE_CONFIG.role}</p>
+                    <p className="text-[10px] text-muted-foreground font-tech truncate">{SOCIAL_CONFIG.location}</p>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-300 font-light">
-                  <span className="flex items-center gap-1 text-emerald-400 font-medium text-[11px]">
-                    <Sparkles className="w-3.5 h-3.5" /> {DEVELOPER_CONFIG.status}
-                  </span>
-                </div>
+                <p className="text-xs text-muted-foreground font-sans leading-relaxed border-t border-border pt-2">
+                  {RESUME_CONFIG.summary}
+                </p>
               </div>
 
-              {/* SKILLS */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
-                  <Code2 className="w-3.5 h-3.5 text-primary" />
-                  <span>Technical Specialties</span>
+              {/* SKILLS SPECIALTIES */}
+              <div className="space-y-2 font-tech">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <Code2 className="w-3.5 h-3.5 text-foreground" />
+                  <span>Engineering Specialties</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {DEVELOPER_CONFIG.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-slate-300 text-xs font-mono font-medium hover:border-primary/30 transition-colors"
-                    >
-                      {skill}
-                    </span>
+                <div className="space-y-2">
+                  {RESUME_CONFIG.skills.map((group) => (
+                    <div key={group.category} className="space-y-1">
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold block">{group.category}</span>
+                      <div className="flex flex-wrap gap-1">
+                        {group.items.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2 py-0.5 rounded border border-border bg-muted/40 text-foreground text-[11px] font-medium"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
 
-              {/* QUICK LINKS & CONTACT */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
-                  <User className="w-3.5 h-3.5 text-primary" />
-                  <span>Contact & Socials</span>
+              {/* CONTACT & SOCIALS */}
+              <div className="space-y-2 font-tech">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <User className="w-3.5 h-3.5 text-foreground" />
+                  <span>Contact Links</span>
                 </div>
 
                 <div className="space-y-2 text-xs">
                   {/* Email */}
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                    <div className="flex items-center gap-2 text-slate-300 min-w-0">
-                      <Mail className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-                      <span className="truncate">{DEVELOPER_CONFIG.email}</span>
+                  <div className="flex items-center justify-between p-2 rounded-lg border border-border bg-muted/30">
+                    <div className="flex items-center gap-2 text-foreground min-w-0">
+                      <Mail className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                      <span className="truncate">{SOCIAL_CONFIG.email}</span>
                     </div>
                     <button
                       onClick={handleCopyEmail}
-                      className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-1 text-[10px] font-mono font-semibold flex-shrink-0"
+                      className="p-1 rounded bg-muted hover:bg-border text-foreground transition-colors flex items-center gap-1 text-[10px] font-tech font-bold flex-shrink-0 cursor-pointer"
                       title="Copy Email"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
-                          <span className="text-emerald-400">Copied</span>
+                          <Check className="w-3 h-3 text-emerald-500" />
+                          <span className="text-emerald-500">Copied</span>
                         </>
                       ) : (
                         <>
@@ -243,30 +253,30 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
 
                   {/* GitHub */}
                   <a
-                    href={DEVELOPER_CONFIG.githubUrl}
+                    href={SOCIAL_CONFIG.github.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] text-slate-300 hover:text-white hover:border-primary/30 hover:bg-white/[0.04] transition-all no-underline"
+                    className="flex items-center justify-between p-2 rounded-lg border border-border bg-muted/30 text-foreground hover:bg-muted transition-colors no-underline"
                   >
                     <div className="flex items-center gap-2">
-                      <GithubIcon className="w-3.5 h-3.5 text-slate-400" />
-                      <span>GitHub ({DEVELOPER_CONFIG.githubUsername})</span>
+                      <GithubIcon className="w-3.5 h-3.5 text-muted-foreground" />
+                      <span>GitHub (@{SOCIAL_CONFIG.github.username})</span>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                    <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
                   </a>
 
                   {/* LinkedIn */}
                   <a
-                    href={DEVELOPER_CONFIG.linkedinUrl}
+                    href={SOCIAL_CONFIG.linkedin.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] text-slate-300 hover:text-white hover:border-primary/30 hover:bg-white/[0.04] transition-all no-underline"
+                    className="flex items-center justify-between p-2 rounded-lg border border-border bg-muted/30 text-foreground hover:bg-muted transition-colors no-underline"
                   >
                     <div className="flex items-center gap-2">
-                      <LinkedinIcon className="w-3.5 h-3.5 text-sky-400" />
+                      <LinkedinIcon className="w-3.5 h-3.5 text-muted-foreground" />
                       <span>LinkedIn Profile</span>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                    <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
                   </a>
                 </div>
               </div>
@@ -274,16 +284,16 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
             </div>
 
             {/* KEYBOARD SHORTCUTS HINT */}
-            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] text-[11px] text-slate-400 font-mono space-y-1">
-              <div className="flex items-center gap-1.5 text-slate-300 font-bold">
-                <Keyboard className="w-3.5 h-3.5 text-primary" />
+            <div className="p-3 rounded-lg border border-border bg-muted/20 text-[10px] text-muted-foreground font-tech space-y-1">
+              <div className="flex items-center gap-1 text-foreground font-bold">
+                <Keyboard className="w-3.5 h-3.5" />
                 <span>Shortcuts</span>
               </div>
-              <div className="grid grid-cols-2 gap-1 text-[10px] text-slate-400">
-                <span><kbd className="px-1 py-0.5 rounded bg-white/10 text-white font-bold">P</kbd> Projects</span>
-                <span><kbd className="px-1 py-0.5 rounded bg-white/10 text-white font-bold">C</kbd> Contact</span>
-                <span><kbd className="px-1 py-0.5 rounded bg-white/10 text-white font-bold">G</kbd> GitHub</span>
-                <span><kbd className="px-1 py-0.5 rounded bg-white/10 text-white font-bold">Esc</kbd> Close</span>
+              <div className="grid grid-cols-2 gap-1">
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-card text-foreground font-bold">P</kbd> Projects</span>
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-card text-foreground font-bold">C</kbd> Contact</span>
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-card text-foreground font-bold">G</kbd> GitHub</span>
+                <span><kbd className="px-1 py-0.5 rounded border border-border bg-card text-foreground font-bold">Esc</kbd> Close</span>
               </div>
             </div>
 
@@ -292,37 +302,34 @@ export function ResumeExplorer({ isOpen, onClose }: ResumeExplorerProps) {
         </div>
 
         {/* BOTTOM ACTIONS BAR */}
-        <div className="p-4 bg-black/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 flex-shrink-0 z-10">
-          <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>Lelin Panda — Full Stack Developer</span>
+        <div className="p-4 bg-card border-t border-border flex flex-wrap items-center justify-between gap-3 flex-shrink-0 z-10 font-tech">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span>{PROFILE_CONFIG.name} — Full Stack Engineer</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
+              onClick={handlePrint}
+              className="px-3 py-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-foreground transition-colors text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5 text-muted-foreground" />
+              <span>Print</span>
+            </button>
+
+            <button
               onClick={handleDownload}
-              className="px-4 py-2 rounded-xl bg-primary/20 border border-primary/40 text-primary hover:bg-primary hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5 shadow-md"
+              className="px-3.5 py-1.5 rounded-lg border border-foreground bg-foreground text-background hover:opacity-90 transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
             </button>
-
-            <a
-              href={DEVELOPER_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/20 transition-all text-xs font-semibold flex items-center gap-1.5 no-underline"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-            </a>
 
             <button
               onClick={() => {
                 onClose();
                 router.push("/contact");
               }}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-accent text-white hover:opacity-95 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-md"
+              className="px-3.5 py-1.5 rounded-lg border border-border bg-muted hover:bg-border text-foreground transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <span>Contact Me</span>
               <ArrowRight className="w-3.5 h-3.5" />

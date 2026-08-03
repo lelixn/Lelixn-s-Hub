@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { DEVELOPER_CONFIG } from "@/config/developer";
+import { PROFILE_CONFIG } from "@/config/profile";
+import { SOCIAL_CONFIG } from "@/config/social";
+import { RESUME_CONFIG } from "@/config/resume";
 import {
   MapPin,
   Sparkles,
@@ -17,7 +19,6 @@ import {
   FolderGit2,
   GraduationCap,
   Calendar,
-  Layers,
 } from "lucide-react";
 
 // Reliable SVG Icons
@@ -41,18 +42,18 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
   const [activeTab, setActiveTab] = useState<"overview" | "stack" | "achievements">("overview");
 
   const stats = [
-    { label: "Projects", value: DEVELOPER_CONFIG.stats.projectsBuilt, icon: Code2, color: "text-purple-400" },
-    { label: "Repositories", value: DEVELOPER_CONFIG.stats.githubRepositories, icon: FolderGit2, color: "text-sky-400" },
-    { label: "Experience", value: DEVELOPER_CONFIG.stats.yearsCoding, icon: Briefcase, color: "text-emerald-400" },
-    { label: "Certificates", value: DEVELOPER_CONFIG.stats.certificates, icon: Award, color: "text-amber-400" },
-    { label: "Internships", value: DEVELOPER_CONFIG.stats.internships, icon: Calendar, color: "text-indigo-400" },
-    { label: "Hackathons", value: DEVELOPER_CONFIG.stats.hackathons, icon: Rocket, color: "text-rose-400" },
+    { label: "Projects", value: PROFILE_CONFIG.stats.projectsBuilt, icon: Code2 },
+    { label: "Repositories", value: PROFILE_CONFIG.stats.githubRepositories, icon: FolderGit2 },
+    { label: "Coding Time", value: PROFILE_CONFIG.stats.yearsCoding, icon: Briefcase },
+    { label: "Certificates", value: PROFILE_CONFIG.stats.certificates, icon: Award },
+    { label: "Education", value: "B.Tech CSE", icon: GraduationCap },
+    { label: "Hackathons", value: PROFILE_CONFIG.stats.hackathons, icon: Rocket },
   ];
 
   const handleDownloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/Lelien Resume.pdf";
-    link.download = "Lelien_Panda_Resume.pdf";
+    link.href = RESUME_CONFIG.pdfPath;
+    link.download = RESUME_CONFIG.downloadFileName;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -62,51 +63,48 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="w-full relative group"
+      transition={{ duration: 0.4 }}
+      className="w-full relative"
     >
-      {/* Outer subtle glow */}
-      <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-b from-primary/20 via-purple-500/10 to-accent/20 opacity-40 blur-xl group-hover:opacity-60 transition-opacity duration-500 pointer-events-none" />
-
-      <div className="relative rounded-3xl border border-white/10 bg-[#090619]/90 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-6">
+      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-6">
         
-        {/* Profile Card Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-border">
           <div className="flex items-center gap-4">
-            {/* Profile Picture */}
-            <div className="relative flex-shrink-0 group/avatar">
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white/15 shadow-xl transition-transform duration-300 group-hover/avatar:scale-105">
+            {/* Avatar */}
+            <div className="relative flex-shrink-0">
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-border">
                 <Image
-                  src={DEVELOPER_CONFIG.profilePicture}
-                  alt={DEVELOPER_CONFIG.name}
+                  src={PROFILE_CONFIG.profilePicture}
+                  alt={PROFILE_CONFIG.name}
                   fill
                   priority
                   sizes="(max-width: 640px) 64px, 80px"
                   className="object-cover"
                 />
               </div>
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#090619] shadow-sm" />
+              <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-card" />
             </div>
 
-            {/* Profile Details */}
+            {/* Profile Info */}
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">{DEVELOPER_CONFIG.name}</h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono font-medium">
-                  {DEVELOPER_CONFIG.portfolioVersion}
+                <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">{PROFILE_CONFIG.name}</h3>
+                <span className="text-[10px] px-2 py-0.5 rounded border border-border bg-muted text-muted-foreground font-tech">
+                  {PROFILE_CONFIG.portfolioVersion}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm font-semibold text-slate-300">
-                {DEVELOPER_CONFIG.role}
+              <p className="text-xs sm:text-sm font-semibold text-foreground/80">
+                {PROFILE_CONFIG.role}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-slate-400">
-                <span className="inline-flex items-center gap-1 text-emerald-400 font-medium text-[11px]">
-                  <Sparkles className="w-3.5 h-3.5" /> {DEVELOPER_CONFIG.status}
+              <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1 font-medium text-[11px] text-emerald-600 dark:text-emerald-400 font-tech">
+                  <Sparkles className="w-3 h-3" /> {PROFILE_CONFIG.status}
                 </span>
-                <span className="inline-flex items-center gap-1 text-slate-400 text-[11px]">
-                  <MapPin className="w-3.5 h-3.5 text-slate-500" /> {DEVELOPER_CONFIG.location}
+                <span className="inline-flex items-center gap-1 text-[11px] font-tech">
+                  <MapPin className="w-3 h-3 text-muted-foreground" /> {PROFILE_CONFIG.location}
                 </span>
               </div>
             </div>
@@ -115,26 +113,26 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           {/* Social Links */}
           <div className="flex items-center gap-2 self-end sm:self-center">
             <a
-              href={DEVELOPER_CONFIG.githubUrl}
+              href={SOCIAL_CONFIG.github.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:text-white hover:border-primary/40 hover:bg-primary/10 transition-all duration-200"
+              className="p-2 rounded-lg border border-border bg-muted/30 text-foreground hover:bg-muted transition-colors"
               title="GitHub Profile"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
             <a
-              href={DEVELOPER_CONFIG.linkedinUrl}
+              href={SOCIAL_CONFIG.linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:text-white hover:border-primary/40 hover:bg-primary/10 transition-all duration-200"
+              className="p-2 rounded-lg border border-border bg-muted/30 text-foreground hover:bg-muted transition-colors"
               title="LinkedIn Profile"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
             <a
-              href={`mailto:${DEVELOPER_CONFIG.email}`}
-              className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:text-white hover:border-primary/40 hover:bg-primary/10 transition-all duration-200"
+              href={`mailto:${SOCIAL_CONFIG.email}`}
+              className="p-2 rounded-lg border border-border bg-muted/30 text-foreground hover:bg-muted transition-colors"
               title="Send Email"
             >
               <Mail className="w-4 h-4" />
@@ -142,24 +140,24 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           </div>
         </div>
 
-        {/* Short Bio & Focus */}
+        {/* Bio & Current Focus */}
         <div className="space-y-3">
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-            Software engineer specializing in building modern web applications, distributed backend services, and scalable digital products with strict type safety and high performance.
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-sans">
+            {PROFILE_CONFIG.shortSummary}
           </p>
 
-          <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs space-y-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="p-3 rounded-lg border border-border bg-muted/30 text-xs space-y-1">
+            <span className="text-[10px] font-tech font-bold uppercase tracking-wider text-muted-foreground block">
               Current Focus
             </span>
-            <p className="text-slate-300 font-light">
-              {DEVELOPER_CONFIG.currentFocus}
+            <p className="text-foreground font-tech text-xs">
+              {PROFILE_CONFIG.currentFocus}
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/[0.08] pb-2 text-xs">
+        <div className="flex items-center gap-1.5 border-b border-border pb-2 text-xs font-tech">
           {[
             { id: "overview", label: "Stats Overview" },
             { id: "stack", label: "Core Stack" },
@@ -168,10 +166,10 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all duration-200 ${
+              className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-white/[0.08] text-white border border-white/15"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]"
+                  ? "bg-foreground text-background font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
               {tab.label}
@@ -184,22 +182,22 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           {activeTab === "overview" && (
             <motion.div
               key="overview"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="grid grid-cols-3 gap-2.5"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="grid grid-cols-3 gap-2"
             >
               {stats.map((stat) => {
                 const Icon = stat.icon;
                 return (
                   <div
                     key={stat.label}
-                    className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] flex flex-col items-center justify-center gap-1 text-center"
+                    className="p-3 rounded-lg border border-border bg-muted/20 flex flex-col items-center justify-center gap-1 text-center"
                   >
-                    <Icon className={`w-4 h-4 ${stat.color}`} />
-                    <span className="text-base font-bold text-white tracking-tight">{stat.value}</span>
-                    <span className="text-[10px] text-slate-400 font-medium">{stat.label}</span>
+                    <Icon className="w-3.5 h-3.5 text-muted-foreground" />
+                    <span className="text-xs font-bold font-tech text-foreground">{stat.value}</span>
+                    <span className="text-[10px] text-muted-foreground">{stat.label}</span>
                   </div>
                 );
               })}
@@ -209,24 +207,23 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           {activeTab === "stack" && (
             <motion.div
               key="stack"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-tech"
             >
-              {DEVELOPER_CONFIG.techStack.map((tech) => (
+              {PROFILE_CONFIG.techStack.map((tech) => (
                 <div
                   key={tech.name}
-                  className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center gap-2"
+                  className="p-2 rounded-lg border border-border bg-muted/20 flex items-center gap-2"
                 >
                   <span
-                    className="w-2 h-2 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: tech.color }}
+                    className="w-2 h-2 rounded-full flex-shrink-0 bg-foreground/70"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white truncate">{tech.name}</p>
-                    <p className="text-[9px] text-slate-500 font-mono truncate">{tech.category}</p>
+                    <p className="text-xs font-bold text-foreground truncate">{tech.name}</p>
+                    <p className="text-[9px] text-muted-foreground truncate">{tech.category}</p>
                   </div>
                 </div>
               ))}
@@ -236,11 +233,11 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           {activeTab === "achievements" && (
             <motion.div
               key="achievements"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="space-y-2 text-xs"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="space-y-2 text-xs font-sans"
             >
               {[
                 { title: "Software Engineering Education", subtitle: "B.Tech Computer Science & Engineering", icon: GraduationCap },
@@ -249,13 +246,13 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={idx} className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-white/[0.04] text-primary flex-shrink-0">
-                      <Icon className="w-4 h-4" />
+                  <div key={idx} className="p-2.5 rounded-lg border border-border bg-muted/20 flex items-center gap-3">
+                    <div className="p-1.5 rounded border border-border bg-card text-foreground flex-shrink-0">
+                      <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-white truncate">{item.title}</p>
-                      <p className="text-[11px] text-slate-400 truncate">{item.subtitle}</p>
+                      <p className="font-bold text-foreground text-xs truncate">{item.title}</p>
+                      <p className="text-[11px] text-muted-foreground truncate">{item.subtitle}</p>
                     </div>
                   </div>
                 );
@@ -264,24 +261,22 @@ export function DeveloperProfileCard({ onOpenResume }: DeveloperProfileCardProps
           )}
         </AnimatePresence>
 
-        {/* Card Footer Actions */}
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08]">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleDownloadResume}
-              className="px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
-            >
-              <Download className="w-3.5 h-3.5 text-slate-400" />
-              <span>Download Resume</span>
-            </button>
-          </div>
+        {/* Footer Actions */}
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border">
+          <button
+            onClick={handleDownloadResume}
+            className="px-3 py-1.5 rounded-lg border border-border bg-muted/40 hover:bg-muted text-foreground text-xs font-tech font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>Download PDF</span>
+          </button>
 
           {onOpenResume && (
             <button
               onClick={onOpenResume}
-              className="px-3.5 py-2 rounded-xl bg-primary/20 border border-primary/40 text-primary hover:bg-primary hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
+              className="px-3 py-1.5 rounded-lg border border-foreground bg-foreground text-background hover:opacity-90 text-xs font-tech font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             >
-              <span>View Resume</span>
+              <span>View Resume Modal</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </button>
           )}
