@@ -4,56 +4,58 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #09090b;
+    /* LIGHT MODE DESIGN TOKENS (Apple / Linear Documentation Style) */
+    --background: #faf9f6;
+    --foreground: #0f172a;
     --card: #ffffff;
-    --card-foreground: #09090b;
+    --card-foreground: #0f172a;
     --popover: #ffffff;
-    --popover-foreground: #09090b;
-    --primary: #18181b;
-    --primary-foreground: #fafafa;
-    --secondary: #f4f4f5;
-    --secondary-foreground: #18181b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --accent: #27272a;
-    --accent-foreground: #fafafa;
-    --destructive: #ef4444;
+    --popover-foreground: #0f172a;
+    --primary: #0f172a;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #e2e8f0;
+    --accent-foreground: #0f172a;
+    --destructive: #dc2626;
     --destructive-foreground: #ffffff;
-    --border: #e4e4e7;
-    --input: #e4e4e7;
-    --ring: #18181b;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #0f172a;
     --radius: 0.5rem;
 
-    /* Blueprint grid colors for light mode */
-    --blueprint-line: rgba(9, 9, 11, 0.06);
-    --blueprint-accent: rgba(24, 24, 27, 0.12);
+    /* Adaptive Blueprint Grid tokens for Light Mode (Soft Graphite) */
+    --blueprint-line: rgba(15, 23, 42, 0.08);
+    --blueprint-accent: rgba(15, 23, 42, 0.16);
   }
 
   .dark {
+    /* DARK MODE DESIGN TOKENS (Linear / Vercel Dark Style) */
     --background: #09090b;
-    --foreground: #fafafa;
+    --foreground: #f8fafc;
     --card: #121215;
-    --card-foreground: #fafafa;
+    --card-foreground: #f8fafc;
     --popover: #121215;
-    --popover-foreground: #fafafa;
-    --primary: #fafafa;
+    --popover-foreground: #f8fafc;
+    --primary: #f8fafc;
     --primary-foreground: #09090b;
-    --secondary: #18181b;
-    --secondary-foreground: #fafafa;
-    --muted: #18181b;
-    --muted-foreground: #a1a1aa;
+    --secondary: #1c1c20;
+    --secondary-foreground: #f8fafc;
+    --muted: #1c1c20;
+    --muted-foreground: #94a3b8;
     --accent: #27272a;
-    --accent-foreground: #fafafa;
-    --destructive: #7f1d1d;
-    --destructive-foreground: #fafafa;
+    --accent-foreground: #f8fafc;
+    --destructive: #991b1b;
+    --destructive-foreground: #f8fafc;
     --border: #27272a;
     --input: #27272a;
-    --ring: #d4d4d8;
+    --ring: #cbd5e1;
 
-    /* Blueprint grid colors for dark mode */
-    --blueprint-line: rgba(250, 250, 250, 0.05);
-    --blueprint-accent: rgba(250, 250, 250, 0.15);
+    /* Adaptive Blueprint Grid tokens for Dark Mode (Subtle Blue-Gray) */
+    --blueprint-line: rgba(248, 250, 252, 0.06);
+    --blueprint-accent: rgba(248, 250, 252, 0.15);
   }
 }
 
@@ -69,11 +71,11 @@
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   ::selection {
-    @apply bg-primary/20 text-primary;
+    @apply bg-primary/15 text-primary;
   }
 }
 
-/* Custom Minimalist Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -90,17 +92,17 @@
 }
 
 @layer utilities {
-  /* RETRO TECHNICAL BLUEPRINT GRID BACKGROUND */
+  /* ADAPTIVE RETRO BLUEPRINT GRID BACKGROUND */
   .bg-blueprint-grid {
     background-image: 
       linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-size: 28px 28px;
   }
 
   .bg-blueprint-dots {
     background-image: radial-gradient(var(--blueprint-line) 1px, transparent 1px);
-    background-size: 16px 16px;
+    background-size: 18px 18px;
   }
 
   /* Technical Crosshair (+) Decoration */
@@ -118,15 +120,15 @@
     opacity: 0.6;
   }
 
-  /* Minimal Tech Card */
+  /* Minimal Semantic Card */
   .minimal-card {
     @apply bg-card border border-border rounded-xl transition-all duration-200;
   }
   .minimal-card:hover {
-    @apply border-foreground/30 shadow-sm;
+    @apply border-foreground/30 shadow-xs;
   }
 
-  /* Technical Code/Label Monospace */
+  /* Technical Monospace Font */
   .font-tech {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }

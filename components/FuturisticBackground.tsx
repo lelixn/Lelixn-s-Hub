@@ -19,36 +19,36 @@ export function FuturisticBackground() {
   return (
     <div className="fixed inset-0 z-[-1] overflow-hidden bg-background pointer-events-none select-none transition-colors duration-200">
       
-      {/* Blueprint Grid Lines Background */}
+      {/* Adaptive Blueprint Grid Lines (Visible in Light & Dark Mode) */}
       <div 
-        className="absolute inset-0 opacity-40 dark:opacity-20 pointer-events-none"
+        className="absolute inset-0 opacity-70 dark:opacity-40 pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(var(--border) 1px, transparent 1px),
-            linear-gradient(90deg, var(--border) 1px, transparent 1px)
+            linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px)
           `,
-          backgroundSize: "40px 40px",
-          WebkitMaskImage: "radial-gradient(ellipse 1200px 800px at 50% 30%, black 40%, transparent 90%)",
-          maskImage: "radial-gradient(ellipse 1200px 800px at 50% 30%, black 40%, transparent 90%)",
+          backgroundSize: "36px 36px",
+          WebkitMaskImage: "radial-gradient(ellipse 1400px 900px at 50% 30%, black 50%, transparent 95%)",
+          maskImage: "radial-gradient(ellipse 1400px 900px at 50% 30%, black 50%, transparent 95%)",
         }}
       />
 
-      {/* Dotted Grid Accent */}
+      {/* Dotted Blueprint Grid Overlay */}
       <div 
-        className="absolute inset-0 opacity-30 dark:opacity-15 pointer-events-none"
+        className="absolute inset-0 opacity-50 dark:opacity-25 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(var(--muted-foreground) 1px, transparent 1px)",
-          backgroundSize: "20px 20px",
-          WebkitMaskImage: "radial-gradient(circle 800px at 50% 40%, black 30%, transparent 95%)",
-          maskImage: "radial-gradient(circle 800px at 50% 40%, black 30%, transparent 95%)",
+          backgroundImage: "radial-gradient(var(--blueprint-accent) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+          WebkitMaskImage: "radial-gradient(circle 900px at 50% 40%, black 40%, transparent 95%)",
+          maskImage: "radial-gradient(circle 900px at 50% 40%, black 40%, transparent 95%)",
         }}
       />
 
-      {/* Subtle Mouse Following Spotlight */}
+      {/* Mouse Interactive Spotlight */}
       <div
-        className="absolute inset-0 transition-opacity duration-300 opacity-60 pointer-events-none"
+        className="absolute inset-0 transition-opacity duration-300 opacity-40 dark:opacity-30 pointer-events-none"
         style={{
-          background: `radial-gradient(500px circle at ${mouseCoords.x}px ${mouseCoords.y}px, var(--border), transparent 70%)`,
+          background: `radial-gradient(600px circle at ${mouseCoords.x}px ${mouseCoords.y}px, var(--blueprint-accent), transparent 70%)`,
         }}
       />
     </div>

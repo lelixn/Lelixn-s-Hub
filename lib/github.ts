@@ -18,7 +18,7 @@ export interface GithubProfileData {
   }[];
 }
 
-export async function fetchGithubData(username: string = "lelienpanda"): Promise<GithubProfileData | null> {
+export async function fetchGithubData(username: string = "lelixn"): Promise<GithubProfileData | null> {
   try {
     const [userRes, reposRes] = await Promise.all([
       fetch(`https://api.github.com/users/${username}`, {

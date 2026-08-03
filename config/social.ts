@@ -14,8 +14,8 @@ export interface SocialConfig {
 
 export const SOCIAL_CONFIG: SocialConfig = {
   github: {
-    username: "lelienpanda",
-    url: "https://github.com/lelienpanda",
+    username: "lelixn",
+    url: "https://github.com/lelixn",
   },
   linkedin: {
     username: "lelinpanda",
