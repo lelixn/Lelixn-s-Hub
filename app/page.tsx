@@ -1,307 +1,463 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { RESUME_DATA } from "@/config/resumeData";
 import { PROJECTS } from "@/content/projects";
-import { BLOG_POSTS } from "@/content/blog";
+import { SplitText } from "@/components/reactbits/SplitText";
+import { MagneticButton } from "@/components/reactbits/MagneticButton";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { DecryptedText } from "@/components/reactbits/DecryptedText";
+import { ScrollReveal } from "@/components/reactbits/ScrollReveal";
 import { DeveloperProfileCard } from "@/components/DeveloperProfileCard";
-import { AboutSection } from "@/components/AboutSection";
-import { ResumeCardPreview } from "@/components/ResumeCardPreview";
-import { ResumeExplorer } from "@/components/resume/ResumeExplorer";
 import { GithubWidget } from "@/components/GithubWidget";
-import { PROFILE_CONFIG } from "@/config/profile";
-import { SOCIAL_CONFIG } from "@/config/social";
-import { FileText, ArrowRight, Mail, ExternalLink, Code2, Terminal } from "lucide-react";
+import { AchievementTicker } from "@/components/AchievementTicker";
+import { EngineeringGraph } from "@/components/EngineeringGraph";
+import { GithubIcon } from "@/components/icons";
+import {
+  FileText,
+  Mail,
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  ArrowRight,
+  ExternalLink,
+  FolderGit2,
+  Brain,
+  Cpu,
+  Workflow,
+  Compass,
+} from "lucide-react";
 
-// Reliable SVG Icons
-const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-  </svg>
-);
-
-const LinkedinIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.4 1.4 0 1 0 1.4 1.4 1.4 1.4 0 0 0-1.4-1.4z" />
-  </svg>
-);
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
-    },
+// AI Research focus items with progress
+const AI_FOCUS = [
+  {
+    icon: Brain,
+    name: "AI Research",
+    subtitle: "Exploring LLMs, RAG systems, and applied ML pipelines",
+    progress: 80,
+    badge: "Active",
   },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.35, ease: "easeOut" as const },
+  {
+    icon: Workflow,
+    name: "GraphMind",
+    subtitle: "Knowledge graph reasoning engine for developer workflows",
+    progress: 60,
+    badge: "In Progress",
   },
-};
+  {
+    icon: Cpu,
+    name: "DevMind AI",
+    subtitle: "AI-powered developer assistant with contextual code intelligence",
+    progress: 70,
+    badge: "In Progress",
+  },
+  {
+    icon: Compass,
+    name: "Navigate AI",
+    subtitle: "Autonomous navigation and decision planning framework",
+    progress: 40,
+    badge: "Exploring",
+  },
+];
+
+// Show only flagship projects on home (max 4)
+const FLAGSHIP_PROJECTS = PROJECTS.filter((p) => p.id !== undefined).slice(0, 4);
 
 export default function Home() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const { personal, experience, education } = RESUME_DATA;
 
   return (
-    <div className="py-10 md:py-16 px-4 sm:px-6 lg:px-8">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="max-w-6xl mx-auto space-y-20 md:space-y-28"
-      >
-        {/* HERO SECTION: Clean Swiss 2-Column Layout */}
-        <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Left Column: Technical Introduction */}
-          <div className="lg:col-span-6 space-y-5">
-            
-            {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-border bg-muted/40 text-foreground text-xs font-tech">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              {PROFILE_CONFIG.status}
-            </div>
-            
-            <div className="space-y-1.5">
-              <span className="text-xs font-tech text-muted-foreground uppercase tracking-widest block font-medium">
-                Software Engineer
-              </span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-tight">
-                {PROFILE_CONFIG.name}
-              </h1>
-              <p className="text-lg sm:text-xl font-semibold text-muted-foreground font-tech">
-                {PROFILE_CONFIG.role}
-              </p>
-            </div>
+    <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-16">
 
-            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-snug font-sans">
-              {PROFILE_CONFIG.headline}
-            </h2>
-            
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans font-light">
-              {PROFILE_CONFIG.shortSummary}
-            </p>
-            
-            {/* Primary Action Buttons */}
-            <div className="space-y-3 pt-2">
-              <div className="flex flex-wrap items-center gap-3">
-                <Button
-                  size="lg"
-                  onClick={() => setIsResumeOpen(true)}
-                  className="rounded-lg bg-foreground text-background hover:opacity-90 font-tech font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
+      {/* ── HERO ─────────────────────────────────────────────────── */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-2">
+
+        {/* Left: Hero Introduction */}
+        <div className="lg:col-span-6 space-y-7">
+          <ScrollReveal direction="up" delay={0.05}>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900/80 text-xs font-mono text-neutral-300">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+              <span>AVAILABLE FOR FULL STACK &amp; SOFTWARE ROLES</span>
+            </div>
+          </ScrollReveal>
+
+          <div className="space-y-3">
+            <ScrollReveal direction="up" delay={0.1}>
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block font-semibold">
+                Software Engineer / Developer Portfolio
+              </span>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={0.15}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white font-mono uppercase leading-tight">
+                <SplitText text={personal.name} delay={0.2} />
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={0.2}>
+              <h2 className="text-lg sm:text-xl font-bold text-neutral-300 font-mono">
+                {personal.title}
+              </h2>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={0.25}>
+              <p className="text-sm text-neutral-400 font-sans leading-relaxed font-light">
+                {personal.shortSummary}
+              </p>
+            </ScrollReveal>
+          </div>
+
+          {/* Action Buttons */}
+          <ScrollReveal direction="up" delay={0.35}>
+            <div className="flex flex-wrap items-center gap-3">
+              <MagneticButton>
+                <Link
+                  href="/resume"
+                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-mono font-bold transition-all shadow-md no-underline"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>Open Resume</span>
-                </Button>
+                  <span>View Resume</span>
+                </Link>
+              </MagneticButton>
 
-                <Button asChild size="lg" variant="outline" className="rounded-lg border-border hover:bg-muted font-tech text-xs font-bold text-foreground">
-                  <Link href="/projects" className="flex items-center gap-2 no-underline">
-                    <span>View Projects</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                  </Link>
-                </Button>
+              <MagneticButton>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-white text-xs font-mono font-medium transition-all no-underline"
+                >
+                  <span>Projects</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+                </Link>
+              </MagneticButton>
 
-                <Button asChild size="lg" variant="ghost" className="rounded-lg text-muted-foreground hover:text-foreground font-tech text-xs">
-                  <Link href="/contact" className="no-underline">
-                    Contact
-                  </Link>
-                </Button>
-              </div>
-
-              {/* Social Link Chips */}
-              <div className="flex items-center gap-3 pt-1 text-xs text-muted-foreground font-tech">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Connect:</span>
+              <MagneticButton>
                 <a
-                  href={SOCIAL_CONFIG.github.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
+                  href={`mailto:${personal.email}`}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-neutral-400 hover:text-white text-xs font-mono font-medium transition-all no-underline"
                 >
-                  <GithubIcon className="w-3.5 h-3.5 text-foreground" />
-                  <span>GitHub</span>
+                  <Mail className="w-4 h-4" />
+                  <span>Contact</span>
                 </a>
-                <span>•</span>
-                <a
-                  href={SOCIAL_CONFIG.linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
-                >
-                  <LinkedinIcon className="w-3.5 h-3.5 text-foreground" />
-                  <span>LinkedIn</span>
-                </a>
-                <span>•</span>
-                <a
-                  href={`mailto:${SOCIAL_CONFIG.email}`}
-                  className="flex items-center gap-1.5 hover:text-foreground transition-colors no-underline"
-                >
-                  <Mail className="w-3.5 h-3.5 text-foreground" />
-                  <span>Email</span>
-                </a>
-              </div>
+              </MagneticButton>
             </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Right: Developer Profile Card */}
+        <div className="lg:col-span-6 w-full">
+          <ScrollReveal direction="up" delay={0.2}>
+            <DeveloperProfileCard />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ── ACHIEVEMENT TICKER ───────────────────────────────────── */}
+      <ScrollReveal direction="up" delay={0}>
+        <AchievementTicker />
+      </ScrollReveal>
+
+      {/* ── CURRENT FOCUS / AI RESEARCH ──────────────────────────── */}
+      <section id="focus" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
+            <span className="text-xs font-mono text-neutral-500">01</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+              Current Focus
+            </h2>
           </div>
+        </ScrollReveal>
 
-          {/* Right Column: Developer Profile Card */}
-          <div className="lg:col-span-6 w-full">
-            <DeveloperProfileCard onOpenResume={() => setIsResumeOpen(true)} />
-          </div>
-        </motion.section>
-
-        {/* REAL GITHUB INTEGRATION WIDGET */}
-        <motion.section variants={itemVariants}>
-          <GithubWidget />
-        </motion.section>
-
-        {/* EDITORIAL ABOUT SECTION */}
-        <motion.section variants={itemVariants}>
-          <AboutSection />
-        </motion.section>
-
-        {/* RESUME PREVIEW CARD SECTION */}
-        <motion.section variants={itemVariants}>
-          <ResumeCardPreview onOpenResume={() => setIsResumeOpen(true)} />
-        </motion.section>
-
-        {/* FEATURED PROJECTS SECTION */}
-        <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-end justify-between border-b border-border pb-3">
-            <div className="space-y-1">
-              <h2 className="text-2xl font-bold text-foreground tracking-tight font-sans">Featured Work</h2>
-              <p className="text-xs text-muted-foreground font-tech">Real software engineering projects with technical case studies</p>
-            </div>
-            <Button variant="ghost" asChild className="hover:text-foreground transition-colors text-xs font-tech font-bold">
-              <Link href="/projects" className="no-underline">View All Projects &rarr;</Link>
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PROJECTS.map((project) => (
-              <div
-                key={project.id}
-                className="rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="relative overflow-hidden h-52 w-full border-b border-border bg-muted">
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-102"
-                    />
-                    <div className="absolute top-3 left-3 flex gap-2 font-tech">
-                      <span className="bg-background/90 border border-border text-foreground text-[10px] px-2.5 py-0.5 rounded font-bold uppercase">
-                        {project.category}
-                      </span>
-                      <span className="bg-background/90 border border-border text-muted-foreground text-[10px] px-2.5 py-0.5 rounded font-bold">
-                        {project.year}
-                      </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {AI_FOCUS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <ScrollReveal key={item.name} direction="up" delay={0.07 * idx}>
+                <SpotlightCard className="p-5 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-900">
+                        <Icon className="w-3.5 h-3.5 text-neutral-300" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-white font-mono">{item.name}</p>
+                        <p className="text-[11px] text-neutral-400 font-sans leading-snug mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-neutral-800 bg-neutral-900 text-neutral-400 whitespace-nowrap">
+                      {item.badge}
+                    </span>
+                  </div>
+                  {/* Progress bar */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-500">
+                      <span>Progress</span>
+                      <span>{item.progress}%</span>
+                    </div>
+                    <div className="w-full h-1 rounded-full bg-neutral-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-white transition-all duration-1000"
+                        style={{ width: `${item.progress}%` }}
+                      />
                     </div>
                   </div>
+                </SpotlightCard>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </section>
 
-                  <div className="p-5 space-y-2.5">
-                    <h3 className="text-lg font-bold text-foreground tracking-tight group-hover:underline">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-sans font-light">
-                      {project.elevatorPitch}
-                    </p>
+      {/* ── FLAGSHIP PROJECTS ────────────────────────────────────── */}
+      <section id="projects" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-mono text-neutral-500">02</span>
+              <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+                Flagship Projects
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors no-underline"
+            >
+              <span>All Projects</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </ScrollReveal>
 
-                    <div className="flex flex-wrap gap-1 pt-2 font-tech">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="bg-muted/50 border border-border text-muted-foreground text-[10px] px-2 py-0.5 rounded font-medium"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {FLAGSHIP_PROJECTS.map((project, idx) => (
+            <ScrollReveal key={project.id} direction="up" delay={0.08 * idx}>
+              <SpotlightCard className="h-full flex flex-col justify-between p-5 space-y-4 group">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 px-2 py-0.5 rounded border border-neutral-800 bg-neutral-900">
+                      {project.category}
+                    </span>
+                    <FolderGit2 className="w-4 h-4 text-neutral-600 group-hover:text-neutral-300 transition-colors" />
                   </div>
+
+                  <h3 className="text-lg font-bold text-white font-mono tracking-tight group-hover:underline">
+                    <DecryptedText text={project.title} animateOnHover={true} />
+                  </h3>
+
+                  <p className="text-xs text-neutral-400 leading-relaxed font-sans font-light">
+                    {project.elevatorPitch}
+                  </p>
                 </div>
 
-                <div className="p-5 pt-0 flex items-center justify-between border-t border-border mt-3 text-xs font-tech">
-                  <div className="flex items-center gap-3">
+                <div className="space-y-3 pt-3 border-t border-neutral-800">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 bg-neutral-900 text-neutral-400"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <span className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 bg-neutral-900 text-neutral-500">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3 text-xs font-mono">
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 transition-colors no-underline"
                       >
                         <GithubIcon className="w-3.5 h-3.5" />
-                        <span>Source</span>
+                        <span>Code</span>
                       </a>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Demo</span>
-                      </a>
-                    )}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 transition-colors no-underline"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Details</span>
+                    </Link>
                   </div>
-
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="text-foreground hover:underline font-bold flex items-center gap-1 no-underline"
-                  >
-                    <span>Read Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
-              </div>
-            ))}
-          </div>
-        </motion.section>
+              </SpotlightCard>
+            </ScrollReveal>
+          ))}
+        </div>
 
-        {/* TECHNICAL WRITING SECTION */}
-        <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-end justify-between border-b border-border pb-3">
-            <div className="space-y-1">
-              <h2 className="text-2xl font-bold text-foreground tracking-tight font-sans">Engineering Notes</h2>
-              <p className="text-xs text-muted-foreground font-tech">Articles on frontend systems & backend architecture</p>
-            </div>
-            <Button variant="ghost" asChild className="hover:text-foreground transition-colors text-xs font-tech font-bold">
-              <Link href="/blog" className="no-underline">All Articles &rarr;</Link>
-            </Button>
+        {/* View All CTA */}
+        <ScrollReveal direction="up" delay={0.1}>
+          <div className="flex justify-center pt-2">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-neutral-200 text-xs font-mono font-medium transition-all no-underline"
+            >
+              <span>View All Projects</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
+        </ScrollReveal>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {BLOG_POSTS.map((post) => (
-              <div key={post.id} className="p-5 rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200">
-                <Link href={`/blog/${post.slug}`} className="block no-underline space-y-2 group">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground font-tech">
-                    <span className="font-bold text-foreground">{post.category}</span>
-                    <span>•</span>
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>{post.readTime}</span>
+      {/* ── GITHUB SECTION ───────────────────────────────────────── */}
+      <section id="github" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
+            <span className="text-xs font-mono text-neutral-500">03</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+              Open Source &amp; GitHub
+            </h2>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <GithubWidget />
+        </ScrollReveal>
+      </section>
+
+      {/* ── ENGINEERING ECOSYSTEM (Force Graph) ──────────────────── */}
+      <section id="ecosystem" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up" delay={0.05}>
+          <EngineeringGraph />
+        </ScrollReveal>
+      </section>
+
+      {/* ── WORK EXPERIENCE ──────────────────────────────────────── */}
+      <section id="experience" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
+            <span className="text-xs font-mono text-neutral-500">04</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+              Work Experience
+            </h2>
+          </div>
+        </ScrollReveal>
+
+        <div className="space-y-4">
+          {experience.map((exp, idx) => (
+            <ScrollReveal key={idx} direction="up" delay={0.08 * idx}>
+              <SpotlightCard className="p-5 sm:p-6 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-800 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-white font-mono">
+                      {exp.role}{" "}
+                      <span className="text-neutral-400 font-normal">@ {exp.company}</span>
+                    </h3>
+                    <span className="text-xs text-neutral-500 font-mono">{exp.location}</span>
                   </div>
-                  <h3 className="text-base font-bold text-foreground group-hover:underline">{post.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-sans font-light">{post.excerpt}</p>
-                </Link>
-              </div>
-            ))}
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900 text-xs font-mono text-neutral-300 w-fit">
+                    <Briefcase className="w-3.5 h-3.5 text-neutral-400" />
+                    <span>{exp.period}</span>
+                  </div>
+                </div>
+
+                <ul className="space-y-2 text-sm text-neutral-300 font-sans">
+                  {exp.highlights.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-600 mt-0.5 shrink-0" />
+                      <span className="leading-relaxed text-xs">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SpotlightCard>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ── EDUCATION ────────────────────────────────────────────── */}
+      <section id="education" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
+            <span className="text-xs font-mono text-neutral-500">05</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+              Education
+            </h2>
           </div>
-        </motion.section>
+        </ScrollReveal>
 
-      </motion.div>
+        <div className="space-y-4">
+          {education.map((edu, idx) => (
+            <ScrollReveal key={idx} direction="up" delay={0.08 * idx}>
+              <SpotlightCard className="p-5 sm:p-6 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-800 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-white font-mono">{edu.degree}</h3>
+                    <p className="text-xs text-neutral-400 font-mono">{edu.institution}</p>
+                  </div>
+                  <div className="flex flex-col sm:items-end gap-1 font-mono">
+                    <span className="text-xs text-neutral-500">{edu.period}</span>
+                    <span className="text-xs font-bold text-white px-2.5 py-0.5 rounded border border-neutral-800 bg-neutral-900 w-fit">
+                      CGPA: {edu.cgpa}
+                    </span>
+                  </div>
+                </div>
+                {edu.details && (
+                  <p className="text-xs text-neutral-400 leading-relaxed font-sans">{edu.details}</p>
+                )}
+              </SpotlightCard>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
 
-      {/* FULLSCREEN RESUME MODAL */}
-      <ResumeExplorer isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      {/* ── ABOUT (brief, at the bottom) ─────────────────────────── */}
+      <section id="about" className="space-y-5 scroll-mt-20">
+        <ScrollReveal direction="up">
+          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
+            <span className="text-xs font-mono text-neutral-500">06</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-mono text-white uppercase tracking-tight">
+              About
+            </h2>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal direction="up" delay={0.1}>
+          <SpotlightCard className="p-5 sm:p-6 space-y-4">
+            <p className="text-sm text-neutral-200 leading-relaxed font-sans font-light">
+              I am a <strong className="text-white font-semibold">Full Stack Developer</strong> experienced
+              in building scalable web and mobile software solutions using{" "}
+              <strong className="text-white font-semibold">
+                React, React Native, Angular, Spring Boot, Node.js
+              </strong>
+              , and <strong className="text-white font-semibold">MySQL</strong>.
+            </p>
+            <p className="text-xs text-neutral-400 leading-relaxed font-sans">
+              Currently pursuing my B.Tech in Computer Science and Engineering at Centurion University
+              (CGPA 8.83). Focused on production-ready systems, RESTful API microservices, local-first
+              mobile applications, and AI research.
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-neutral-800 text-xs font-mono">
+              <div>
+                <span className="text-neutral-500 block">PRIMARY STACK</span>
+                <span className="text-white font-semibold">React / Spring Boot</span>
+              </div>
+              <div>
+                <span className="text-neutral-500 block">EDUCATION</span>
+                <span className="text-white font-semibold">B.Tech CSE (8.83)</span>
+              </div>
+              <div>
+                <span className="text-neutral-500 block">LOCATION</span>
+                <span className="text-white font-semibold">India</span>
+              </div>
+              <div>
+                <span className="text-neutral-500 block">SPECIALIZATION</span>
+                <span className="text-white font-semibold">Full Stack &amp; AI</span>
+              </div>
+            </div>
+          </SpotlightCard>
+        </ScrollReveal>
+      </section>
+
     </div>
   );
 }

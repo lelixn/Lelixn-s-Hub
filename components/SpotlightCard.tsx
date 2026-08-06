@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(139, 92, 246, 0.15)", // Default electric purple glow
+  spotlightColor = "var(--border)",
   innerClassName,
   ...props
 }: SpotlightCardProps) {
@@ -36,33 +37,26 @@ export function SpotlightCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.01] p-[1px] transition-all duration-500",
+        "group relative overflow-hidden rounded-xl border border-border bg-card p-[1px] transition-all duration-300",
         className
       )}
       {...props}
     >
-      {/* Background radial spotlight glow that shows through the p-[1px] border */}
+      {/* Background radial spotlight glow */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(250px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 80%)`,
+          background: `radial-gradient(250px circle at ${coords.x}px ${coords.y}px, var(--blueprint-accent), transparent 80%)`,
         }}
       />
 
-      {/* Inner card content */}
+      {/* Inner card content with semantic background */}
       <div
         className={cn(
-          "relative h-full w-full rounded-[11px] bg-[#0d0a21]/95 p-6 z-10 transition-colors duration-500 group-hover:bg-[#080518]/90",
+          "relative h-full w-full rounded-[11px] bg-card text-card-foreground p-6 z-10 transition-colors duration-300 group-hover:bg-muted/40",
           innerClassName
         )}
       >
-        {/* Spotlight overlay inside the card content for dynamic interior lighting */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 rounded-[11px]"
-          style={{
-            background: `radial-gradient(350px circle at ${coords.x}px ${coords.y}px, ${spotlightColor.replace("0.15", "0.05").replace("0.2", "0.07")}, transparent 80%)`,
-          }}
-        />
         <div className="relative z-20">
           {children}
         </div>

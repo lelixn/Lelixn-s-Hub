@@ -1,56 +1,42 @@
 "use client";
 
+import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CommandPalette } from "@/components/CommandPalette";
-import { FuturisticBackground } from "@/components/FuturisticBackground";
-import { useState } from "react";
+import { ResumeProvider } from "@/components/ResumeContext";
+import { NoiseBackground } from "@/components/reactbits/NoiseBackground";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { usePathname } from "next/navigation";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const pathname = usePathname();
-  
-  // Top scroll progress indicator
+  // Global reading/scroll progress indicator in pure monochrome
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 150,
     damping: 25,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   return (
-    <>
-      {/* Dynamic Minimal Ambient Background */}
-      <FuturisticBackground />
+    <ResumeProvider>
+      <div className="min-h-screen flex flex-col bg-black text-white relative">
+        {/* Monochrome Noise & Grid Background */}
+        <NoiseBackground />
 
-      {/* Global Reading/Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-purple-400 to-accent z-[100] origin-[0%]"
-        style={{ scaleX }}
-      />
-
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        setIsOpen={setIsCommandPaletteOpen}
-      />
-      
-      <Navbar onToggleCommandPalette={() => setIsCommandPaletteOpen(!isCommandPaletteOpen)} />
-      
-      {/* Page Content Transitions */}
-      <main className="flex-1 relative z-10">
+        {/* Scroll Progress Bar */}
         <motion.div
-          key={pathname}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-        >
-          {children}
-        </motion.div>
-      </main>
+          className="fixed top-0 left-0 right-0 h-[2px] bg-white z-[100] origin-[0%]"
+          style={{ scaleX }}
+        />
 
-      <Footer />
-    </>
+        {/* Navbar */}
+        <Navbar />
+
+        {/* Page Content */}
+        <main className="flex-1 relative z-10">{children}</main>
+
+        {/* Footer */}
+        <Footer />
+      </div>
+    </ResumeProvider>
   );
 }

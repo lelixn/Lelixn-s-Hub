@@ -1,41 +1,71 @@
 "use client";
-import Link from "next/link";
+
+import React from "react";
+import { Mail, ArrowUpRight } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { RESUME_DATA } from "@/config/resumeData";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const { personal } = RESUME_DATA;
 
   return (
-    <footer className="border-t border-border py-12 px-4">
-      <div className="max-w-6xl mx-auto flex flex-col gap-4">
-        <p className="text-muted-foreground text-sm m-0">
-          © {year} Lelin Panda. All rights reserved.
-        </p>
+    <footer id="contact" className="border-t border-neutral-800 bg-neutral-950 py-16 px-4 sm:px-6 lg:px-8 text-neutral-300">
+      <div className="max-w-6xl mx-auto space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          
+          <div className="md:col-span-6 space-y-3">
+            <h2 className="text-2xl font-bold tracking-tight text-white font-mono uppercase">
+              Let&apos;s Connect
+            </h2>
+            <p className="text-sm text-neutral-400 font-sans max-w-md leading-relaxed">
+              Open to full stack engineering roles, technical projects, and software collaborations. Feel free to reach out directly via email or social links.
+            </p>
+            <a
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 text-base font-mono font-bold text-white hover:underline pt-2 no-underline"
+            >
+              <Mail className="w-4 h-4 text-neutral-400" />
+              <span>{personal.email}</span>
+            </a>
+          </div>
 
-        <div className="flex gap-6 flex-wrap">
-          <Link
-            href="/experience"
-            className="text-muted-foreground text-sm no-underline hover:text-foreground transition-colors"
-          >
-            Resume
-          </Link>
-          <Link
-            href="/uses"
-            className="text-muted-foreground text-sm no-underline hover:text-foreground transition-colors"
-          >
-            Uses
-          </Link>
-          <Link
-            href="/now"
-            className="text-muted-foreground text-sm no-underline hover:text-foreground transition-colors"
-          >
-            Now
-          </Link>
-          <Link
-            href="/changelog"
-            className="text-muted-foreground text-sm no-underline hover:text-foreground transition-colors"
-          >
-            Changelog
-          </Link>
+          <div className="md:col-span-6 flex flex-wrap md:justify-end gap-4 text-sm font-mono">
+            <a
+              href={personal.github.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-neutral-200 transition-all no-underline"
+            >
+              <GithubIcon className="w-4 h-4 text-neutral-400" />
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+            </a>
+
+            <a
+              href={personal.linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-neutral-200 transition-all no-underline"
+            >
+              <LinkedinIcon className="w-4 h-4 text-neutral-400" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+            </a>
+
+            <a
+              href={`mailto:${personal.email}`}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-neutral-200 transition-all no-underline"
+            >
+              <Mail className="w-4 h-4 text-neutral-400" />
+              <span>Email Me</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+            </a>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t border-neutral-900 flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-neutral-500 gap-4">
+          <p>© {new Date().getFullYear()} Lelien Panda. Minimalist Editorial Developer Portfolio.</p>
+          <p>Built with Next.js, TypeScript, Tailwind CSS & React Bits.</p>
         </div>
       </div>
     </footer>

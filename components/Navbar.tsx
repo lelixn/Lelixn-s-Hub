@@ -2,110 +2,99 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-import { useTheme } from "@/components/ThemeProvider";
-import { SITE_CONFIG } from "@/config/site";
-import { Sun, Moon, Search, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
+import { useState } from "react";
 
-export function Navbar({ onToggleCommandPalette }: {
-  onToggleCommandPalette: () => void;
-}) {
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/resume", label: "Resume" },
+  { href: "/blog", label: "Blog" },
+  { href: "/research", label: "Research" },
+];
+
+export function Navbar() {
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        
-        {/* Brand/Logo */}
+    <header className="sticky top-0 z-40 border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-md transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+
+        {/* Brand / Logo */}
         <Link
           href="/"
-          className="text-base font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity flex items-center gap-2.5 no-underline group"
+          className="text-base font-bold tracking-tight text-white hover:opacity-80 transition-opacity flex items-center gap-2.5 no-underline group font-mono"
         >
-          <div className="flex items-center justify-center w-7 h-7 rounded-md border border-border bg-muted text-foreground font-tech text-xs transition-colors">
-            <Terminal className="w-3.5 h-3.5" />
+          <div className="flex items-center justify-center w-7 h-7 rounded-lg border border-neutral-800 bg-neutral-900 text-white transition-colors group-hover:border-neutral-700">
+            <Terminal className="w-3.5 h-3.5 text-neutral-200" />
           </div>
-          <span className="font-tech text-sm tracking-tight">{SITE_CONFIG.name}</span>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold tracking-tight uppercase">LELIEN PANDA</span>
+            <span className="text-[9px] text-neutral-500 tracking-wider leading-tight">FULL STACK DEVELOPER</span>
+          </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <div className="flex gap-3 items-center">
-          <nav className="hidden md:flex gap-1 items-center bg-muted/50 border border-border p-1 rounded-full text-xs font-medium">
-            {SITE_CONFIG.navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "relative px-3.5 py-1.5 rounded-full transition-colors no-underline duration-200 font-sans",
-                    isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNav"
-                      className="absolute inset-0 bg-background border border-border rounded-full z-[-1] shadow-xs"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-1 text-xs font-mono">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3 py-1.5 rounded-lg transition-colors no-underline ${
+                  isActive
+                    ? "text-white bg-neutral-800 font-bold"
+                    : "text-neutral-400 hover:text-white hover:bg-neutral-900"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Navigation Links */}
-          <div className="flex md:hidden gap-2 items-center">
-            {SITE_CONFIG.navLinks.slice(0, 3).map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "text-xs font-medium px-2 py-1 rounded no-underline",
-                    isActive ? "text-foreground font-semibold underline" : "text-muted-foreground"
-                  )}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Search Trigger */}
-          <button
-            className="px-2.5 py-1.5 border border-border bg-muted/40 text-muted-foreground hover:text-foreground rounded-lg text-xs cursor-pointer flex gap-2 items-center hover:bg-muted transition-colors"
-            onClick={onToggleCommandPalette}
-            title="Search (Cmd+K)"
-          >
-            <Search className="w-3.5 h-3.5" />
-            <kbd className="font-tech text-[10px] bg-background px-1.5 py-0.5 rounded border border-border text-foreground">
-              ⌘K
-            </kbd>
-          </button>
-
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="p-1.5 rounded-lg border border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-            title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
-            aria-label="Toggle Theme"
-          >
-            {resolvedTheme === "dark" ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700" />
-            )}
-          </button>
-        </div>
+        {/* Mobile Menu Toggle */}
+        <button
+          className="md:hidden flex flex-col gap-1 p-2 rounded-lg border border-neutral-800 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+          onClick={() => setMobileOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          <span className={`block w-4 h-0.5 bg-current transition-all ${mobileOpen ? "rotate-45 translate-y-1.5" : ""}`} />
+          <span className={`block w-4 h-0.5 bg-current transition-all ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block w-4 h-0.5 bg-current transition-all ${mobileOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
+        </button>
       </div>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-neutral-800 bg-neutral-950 px-4 py-3 space-y-1">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-3 py-2 rounded-lg text-xs font-mono no-underline transition-colors ${
+                  isActive
+                    ? "text-white bg-neutral-800 font-bold"
+                    : "text-neutral-400 hover:text-white hover:bg-neutral-900"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }
