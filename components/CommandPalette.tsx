@@ -210,7 +210,7 @@ export function CommandPalette({ isOpen, setIsOpen }: {
                 ))
               ) : (
                 <div className="p-8 text-center text-muted-foreground text-sm font-sans">
-                  No commands found matching "<span className="text-foreground">{query}</span>"
+                  No commands found matching &quot;<span className="text-foreground">{query}</span>&quot;
                 </div>
               )}
             </div>

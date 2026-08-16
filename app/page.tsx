@@ -13,8 +13,11 @@ import { DeveloperProfileCard } from "@/components/DeveloperProfileCard";
 import { GithubWidget } from "@/components/GithubWidget";
 import { GitSkinDeveloperBlock } from "@/components/GitSkinDeveloperBlock";
 import { ContactSection } from "@/components/ContactSection";
+import { CertificationsSection } from "@/components/CertificationsSection";
 import { AchievementTicker } from "@/components/AchievementTicker";
 import { EngineeringGraph } from "@/components/EngineeringGraph";
+import { HeroLightRay } from "@/components/HeroLightRay";
+import { BounceCard } from "@/components/BounceCard";
 import { BlueprintCrosshair, BlueprintTag, BlueprintMeasure } from "@/components/TechnicalAnnotations";
 import { GithubIcon } from "@/components/icons";
 import {
@@ -75,12 +78,15 @@ export default function Home() {
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
       <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2">
+        {/* Soft White Hero Light Ray Beam */}
+        <HeroLightRay />
+
         {/* Playful Notebook Annotation 1 */}
         <BlueprintTag text="LAT 20.2961 / LON 85.8245" className="absolute -top-4 left-0 hidden md:block" />
         <BlueprintCrosshair className="absolute top-2 right-0 hidden lg:block" />
 
         {/* Left: Hero Introduction */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-6 relative z-10">
           <ScrollReveal direction="up" delay={0.05}>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900/80 dark:bg-neutral-900/80 bg-neutral-100 text-xs font-mono text-neutral-300 dark:text-neutral-300 text-neutral-800">
               <span className="w-2 h-2 rounded-full bg-white dark:bg-white bg-black animate-pulse" />
@@ -151,7 +157,7 @@ export default function Home() {
         </div>
 
         {/* Right: Developer Profile Card */}
-        <div className="lg:col-span-6 w-full">
+        <div className="lg:col-span-6 w-full relative z-10">
           <ScrollReveal direction="up" delay={0.2}>
             <DeveloperProfileCard />
           </ScrollReveal>
@@ -181,37 +187,39 @@ export default function Home() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.name} direction="up" delay={0.07 * idx}>
-                <SpotlightCard className="p-5 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 rounded-lg border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100">
-                        <Icon className="w-3.5 h-3.5 text-neutral-300 dark:text-neutral-300 text-neutral-800" />
+                <BounceCard tiltAngle={idx % 2 === 0 ? 0.5 : -0.5}>
+                  <SpotlightCard className="p-5 space-y-3 border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-950/80 dark:bg-neutral-950/80 bg-white">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-1.5 rounded-lg border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100">
+                          <Icon className="w-3.5 h-3.5 text-neutral-300 dark:text-neutral-300 text-neutral-800" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold text-white dark:text-white text-neutral-900 font-mono">{item.name}</p>
+                          <p className="text-[11px] text-neutral-400 dark:text-neutral-400 text-neutral-600 font-sans leading-snug mt-0.5">
+                            {item.subtitle}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-sm font-bold text-white dark:text-white text-neutral-900 font-mono">{item.name}</p>
-                        <p className="text-[11px] text-neutral-400 dark:text-neutral-400 text-neutral-600 font-sans leading-snug mt-0.5">
-                          {item.subtitle}
-                        </p>
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-400 dark:text-neutral-400 text-neutral-700 whitespace-nowrap">
+                        {item.badge}
+                      </span>
+                    </div>
+                    {/* Progress bar */}
+                    <div className="space-y-1">
+                      <div className="flex justify-between items-center text-[10px] font-mono text-neutral-500">
+                        <span>Progress</span>
+                        <span>{item.progress}%</span>
+                      </div>
+                      <div className="w-full h-1 rounded-full bg-neutral-800 dark:bg-neutral-800 bg-neutral-200 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-white dark:bg-white bg-black transition-all duration-1000"
+                          style={{ width: `${item.progress}%` }}
+                        />
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-400 dark:text-neutral-400 text-neutral-700 whitespace-nowrap">
-                      {item.badge}
-                    </span>
-                  </div>
-                  {/* Progress bar */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-500">
-                      <span>Progress</span>
-                      <span>{item.progress}%</span>
-                    </div>
-                    <div className="w-full h-1 rounded-full bg-neutral-800 dark:bg-neutral-800 bg-neutral-200 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-white dark:bg-white bg-black transition-all duration-1000"
-                        style={{ width: `${item.progress}%` }}
-                      />
-                    </div>
-                  </div>
-                </SpotlightCard>
+                  </SpotlightCard>
+                </BounceCard>
               </ScrollReveal>
             );
           })}
@@ -243,63 +251,65 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {FLAGSHIP_PROJECTS.map((project, idx) => (
             <ScrollReveal key={project.id} direction="up" delay={0.08 * idx}>
-              <SpotlightCard className="h-full flex flex-col justify-between p-5 space-y-4 group">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 px-2 py-0.5 rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100">
-                      {project.category}
-                    </span>
-                    <FolderGit2 className="w-4 h-4 text-neutral-600 dark:text-neutral-600 text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-300 group-hover:text-neutral-900 transition-colors" />
+              <BounceCard tiltAngle={idx % 2 === 0 ? 0.6 : -0.6} className="h-full">
+                <SpotlightCard className="h-full flex flex-col justify-between p-5 space-y-4 group border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-950/80 dark:bg-neutral-950/80 bg-white">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 px-2 py-0.5 rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100">
+                        {project.category}
+                      </span>
+                      <FolderGit2 className="w-4 h-4 text-neutral-600 dark:text-neutral-600 text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-neutral-300 group-hover:text-neutral-900 transition-colors" />
+                    </div>
+
+                    <h3 className="text-lg font-bold text-white dark:text-white text-neutral-900 font-mono tracking-tight group-hover:underline">
+                      <DecryptedText text={project.title} animateOnHover={true} />
+                    </h3>
+
+                    <p className="text-xs text-neutral-400 dark:text-neutral-400 text-neutral-600 leading-relaxed font-sans font-light">
+                      {project.elevatorPitch}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white dark:text-white text-neutral-900 font-mono tracking-tight group-hover:underline">
-                    <DecryptedText text={project.title} animateOnHover={true} />
-                  </h3>
+                  <div className="space-y-3 pt-3 border-t border-neutral-800 dark:border-neutral-800 border-neutral-200">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-400 dark:text-neutral-400 text-neutral-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-500">
+                          +{project.technologies.length - 4}
+                        </span>
+                      )}
+                    </div>
 
-                  <p className="text-xs text-neutral-400 dark:text-neutral-400 text-neutral-600 leading-relaxed font-sans font-light">
-                    {project.elevatorPitch}
-                  </p>
-                </div>
-
-                <div className="space-y-3 pt-3 border-t border-neutral-800 dark:border-neutral-800 border-neutral-200">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-400 dark:text-neutral-400 text-neutral-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span className="px-2 py-0.5 text-[10px] font-mono rounded border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 text-neutral-500">
-                        +{project.technologies.length - 4}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-3 text-xs font-mono">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <div className="flex items-center gap-3 text-xs font-mono">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-800 hover:bg-neutral-200 text-neutral-200 dark:text-neutral-200 text-neutral-800 transition-colors no-underline"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                      <Link
+                        href={`/projects/${project.slug}`}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-800 hover:bg-neutral-200 text-neutral-200 dark:text-neutral-200 text-neutral-800 transition-colors no-underline"
                       >
-                        <GithubIcon className="w-3.5 h-3.5" />
-                        <span>Code</span>
-                      </a>
-                    )}
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 dark:border-neutral-800 border-neutral-200 bg-neutral-900 dark:bg-neutral-900 bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-800 hover:bg-neutral-200 text-neutral-200 dark:text-neutral-200 text-neutral-800 transition-colors no-underline"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Details</span>
-                    </Link>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Details</span>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </BounceCard>
             </ScrollReveal>
           ))}
         </div>
@@ -324,6 +334,11 @@ export default function Home() {
           <GitSkinDeveloperBlock />
         </ScrollReveal>
       </section>
+
+      {/* ── REAL CERTIFICATIONS & CREDENTIALS ────────────────────── */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <CertificationsSection />
+      </ScrollReveal>
 
       {/* ── GITHUB SECTION ───────────────────────────────────────── */}
       <section id="github" className="space-y-4 scroll-mt-20">
