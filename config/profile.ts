@@ -63,7 +63,7 @@ export interface ProfileConfig {
 }
 
 export const PROFILE_CONFIG: ProfileConfig = {
-  name: "Lelin Panda",
+  name: "Lelien Panda",
   role: "Full Stack Developer",
   status: "Available for Opportunities",
   location: SOCIAL_CONFIG.location,
@@ -81,7 +81,7 @@ export const PROFILE_CONFIG: ProfileConfig = {
 
   stats: {
     projectsBuilt: "4 Real Systems",
-    githubRepositories: "25+ Repos",
+    githubRepositories: "Live on GitHub",
     technologies: "15+ Techs",
     certificates: "Active Learner",
     openSourceContributions: "GitHub Active",

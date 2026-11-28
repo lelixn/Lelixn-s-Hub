@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   ZoomIn,
   ZoomOut,
@@ -34,6 +34,71 @@ export function PdfViewer({ pdfUrl, downloadFileName = "Lelien_Panda_Resume.pdf"
     return () => clearTimeout(timer);
   }, []);
 
+  const handleZoomIn = useCallback(() => {
+    setFitMode("custom");
+    setZoomLevel((prev) => Math.min(prev + 15, 200));
+  }, []);
+
+  const handleZoomOut = useCallback(() => {
+    setFitMode("custom");
+    setZoomLevel((prev) => Math.max(prev - 15, 60));
+  }, []);
+
+  const handleFitWidth = useCallback(() => {
+    setFitMode("width");
+    setZoomLevel(100);
+  }, []);
+
+  const handleFitPage = useCallback(() => {
+    setFitMode("page");
+    setZoomLevel(85);
+  }, []);
+
+  const handlePrevPage = useCallback(() => {
+    setCurrentPage((prev) => Math.max(prev - 1, 1));
+  }, []);
+
+  const handleNextPage = useCallback(() => {
+    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+  }, [totalPages]);
+
+  const handleDownload = useCallback(() => {
+    const link = document.createElement("a");
+    link.href = pdfUrl;
+    link.download = downloadFileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }, [downloadFileName, pdfUrl]);
+
+  const handlePrint = useCallback(() => {
+    if (iframeRef.current && iframeRef.current.contentWindow) {
+      try {
+        iframeRef.current.contentWindow.print();
+      } catch {
+        window.open(pdfUrl, "_blank")?.print();
+      }
+    } else {
+      window.open(pdfUrl, "_blank")?.print();
+    }
+  }, [pdfUrl]);
+
+  const toggleFullscreen = useCallback(() => {
+    if (!containerRef.current) return;
+    if (!document.fullscreenElement) {
+      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
+    } else {
+      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
+    }
+  }, []);
+
+  const getPdfIframeUrl = useCallback(() => {
+    let zoomVal = zoomLevel;
+    if (fitMode === "width") zoomVal = 100;
+    if (fitMode === "page") zoomVal = 85;
+    return `${pdfUrl}#page=${currentPage}&zoom=${zoomVal}`;
+  }, [currentPage, fitMode, pdfUrl, zoomLevel]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) {
@@ -62,72 +127,14 @@ export function PdfViewer({ pdfUrl, downloadFileName = "Lelien_Panda_Resume.pdf"
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentPage, totalPages, zoomLevel]);
-
-  const handleZoomIn = () => {
-    setFitMode("custom");
-    setZoomLevel((prev) => Math.min(prev + 15, 200));
-  };
-
-  const handleZoomOut = () => {
-    setFitMode("custom");
-    setZoomLevel((prev) => Math.max(prev - 15, 60));
-  };
-
-  const handleFitWidth = () => {
-    setFitMode("width");
-    setZoomLevel(100);
-  };
-
-  const handleFitPage = () => {
-    setFitMode("page");
-    setZoomLevel(85);
-  };
-
-  const handlePrevPage = () => {
-    setCurrentPage((prev) => Math.max(prev - 1, 1));
-  };
-
-  const handleNextPage = () => {
-    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-  };
-
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = pdfUrl;
-    link.download = downloadFileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handlePrint = () => {
-    if (iframeRef.current && iframeRef.current.contentWindow) {
-      try {
-        iframeRef.current.contentWindow.print();
-      } catch {
-        window.open(pdfUrl, "_blank")?.print();
-      }
-    } else {
-      window.open(pdfUrl, "_blank")?.print();
-    }
-  };
-
-  const toggleFullscreen = () => {
-    if (!containerRef.current) return;
-    if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
-    } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
-    }
-  };
-
-  const getPdfIframeUrl = () => {
-    let zoomVal = zoomLevel;
-    if (fitMode === "width") zoomVal = 100;
-    if (fitMode === "page") zoomVal = 85;
-    return `${pdfUrl}#page=${currentPage}&zoom=${zoomVal}`;
-  };
+  }, [
+    handleDownload,
+    handleNextPage,
+    handlePrevPage,
+    handlePrint,
+    handleZoomIn,
+    handleZoomOut,
+  ]);
 
   return (
     <div

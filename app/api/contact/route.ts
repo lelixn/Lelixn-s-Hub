@@ -1,39 +1,70 @@
 import { NextResponse } from "next/server";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+    };
+    return entities[character];
+  });
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, subject, message } = body;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid request body." },
+        { status: 400 },
+      );
+    }
+
+    const { name, email, subject, message } = body as Record<string, unknown>;
 
     // Input Validation
-    if (!name || typeof name !== "string" || name.trim() === "") {
+    if (typeof name !== "string" || name.trim() === "") {
       return NextResponse.json(
         { success: false, error: "Please enter your name." },
-        { status: 400 }
+        { status: 400 },
       );
     }
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    if (typeof email !== "string" || !EMAIL_PATTERN.test(email.trim())) {
       return NextResponse.json(
         { success: false, error: "Please provide a valid email address." },
-        { status: 400 }
+        { status: 400 },
       );
     }
-    if (!message || typeof message !== "string" || message.trim() === "") {
+    if (typeof message !== "string" || message.trim() === "") {
       return NextResponse.json(
         { success: false, error: "Please enter a message." },
-        { status: 400 }
+        { status: 400 },
+      );
+    }
+    if (subject !== undefined && typeof subject !== "string") {
+      return NextResponse.json(
+        { success: false, error: "Please provide a valid subject." },
+        { status: 400 },
       );
     }
 
     const payload = {
-      name: name.trim(),
+      name: name.trim().slice(0, 120),
       email: email.trim().toLowerCase(),
-      subject: subject ? subject.trim() : "Portfolio Contact Submission",
-      message: message.trim(),
+      subject:
+        typeof subject === "string" && subject.trim()
+          ? subject.trim().slice(0, 180)
+          : "Portfolio Contact Submission",
+      message: message.trim().slice(0, 5000),
       receivedAt: new Date().toISOString(),
     };
 
-    // If Resend API Key is set in environmental variables, attempt email dispatch
+    // Prefer a server-side Resend integration when configured.
     const resendApiKey = process.env.RESEND_API_KEY;
     if (resendApiKey) {
       try {
@@ -49,25 +80,77 @@ export async function POST(req: Request) {
             subject: `[Portfolio Contact] ${payload.subject}`,
             html: `
               <h2>New Portfolio Message</h2>
-              <p><strong>From:</strong> ${payload.name} (${payload.email})</p>
-              <p><strong>Subject:</strong> ${payload.subject}</p>
+              <p><strong>From:</strong> ${escapeHtml(payload.name)} (${escapeHtml(payload.email)})</p>
+              <p><strong>Subject:</strong> ${escapeHtml(payload.subject)}</p>
               <hr />
-              <p>${payload.message.replace(/\n/g, "<br/>")}</p>
+              <p>${escapeHtml(payload.message).replace(/\n/g, "<br/>")}</p>
               <hr />
-              <p><small>Sent at ${payload.receivedAt}</small></p>
+              <p><small>Sent at ${escapeHtml(payload.receivedAt)}</small></p>
             `,
           }),
         });
 
         if (!resendRes.ok) {
-          console.warn("Resend email dispatch warning:", await resendRes.text());
+          console.error("Resend email dispatch failed:", await resendRes.text());
+          return NextResponse.json(
+            { success: false, error: "Unable to deliver your message right now." },
+            { status: 502 },
+          );
         }
       } catch (emailErr) {
         console.error("Resend API request failed:", emailErr);
+        return NextResponse.json(
+          { success: false, error: "Unable to deliver your message right now." },
+          { status: 502 },
+        );
       }
     } else {
-      // In dev or without Resend key, log submission cleanly
-      console.log("[CONTACT_FORM_SUBMISSION]", JSON.stringify(payload, null, 2));
+      // Web3Forms is kept as a server-side fallback for the existing integration.
+      const web3FormsKey =
+        process.env.WEB3FORMS_ACCESS_KEY ||
+        process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+      if (!web3FormsKey) {
+        return NextResponse.json(
+          { success: false, error: "Contact delivery is not configured yet." },
+          { status: 503 },
+        );
+      }
+
+      try {
+        const web3FormsResponse = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: payload.name,
+            email: payload.email,
+            subject: payload.subject,
+            message: payload.message,
+          }),
+        });
+        const web3FormsResult = (await web3FormsResponse.json()) as {
+          success?: boolean;
+          message?: string;
+        };
+
+        if (!web3FormsResponse.ok || !web3FormsResult.success) {
+          console.error("Web3Forms delivery failed:", web3FormsResult.message);
+          return NextResponse.json(
+            { success: false, error: "Unable to deliver your message right now." },
+            { status: 502 },
+          );
+        }
+      } catch (deliveryError) {
+        console.error("Web3Forms API request failed:", deliveryError);
+        return NextResponse.json(
+          { success: false, error: "Unable to deliver your message right now." },
+          { status: 502 },
+        );
+      }
     }
 
     return NextResponse.json(

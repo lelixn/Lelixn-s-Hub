@@ -1,7 +1,10 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -16,6 +19,8 @@ export function ScrollReveal({
   delay = 0,
   direction = "up",
 }: ScrollRevealProps) {
+  const elementRef = useRef<HTMLDivElement>(null);
+
   const getOffset = () => {
     switch (direction) {
       case "up":
@@ -33,19 +38,46 @@ export function ScrollReveal({
 
   const offset = getOffset();
 
+  useLayoutEffect(() => {
+    const element = elementRef.current;
+    if (!element) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = gsap.context(() => {
+      if (reducedMotion) {
+        gsap.set(element, { clearProps: "all" });
+        return;
+      }
+
+      gsap.fromTo(
+        element,
+        { autoAlpha: 0, x: offset.x, y: offset.y, filter: "blur(4px)" },
+        {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.6,
+          delay,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }, element);
+
+    return () => context.revert();
+  }, [delay, direction, offset.x, offset.y]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, x: offset.x, y: offset.y, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.215, 0.61, 0.355, 1],
-      }}
+    <div
+      ref={elementRef}
       className={className}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

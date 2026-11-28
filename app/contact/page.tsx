@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Copy, Check, Mail } from "lucide-react";
+import { Copy, Check, Mail, BookOpen } from "lucide-react";
 import { SOCIAL_CONFIG } from "@/config/social";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -47,6 +47,7 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [localTime, setLocalTime] = useState("");
 
   const handleCopyEmail = () => {
@@ -78,43 +79,27 @@ export default function ContactPage() {
     if (!formState.name || !formState.email || !formState.message) return;
 
     setIsSubmitting(true);
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
-    if (!accessKey) {
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setIsSuccess(true);
-        setFormState({ name: "", email: "", subject: "", message: "" });
-      }, 1200);
-      return;
-    }
+    setErrorMessage("");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: formState.name,
-          email: formState.email,
-          subject: formState.subject || "New Message from Portfolio",
-          message: formState.message,
-        }),
+        body: JSON.stringify(formState),
       });
 
       const result = await response.json();
-      if (result.success) {
+      if (response.ok && result.success) {
         setIsSuccess(true);
         setFormState({ name: "", email: "", subject: "", message: "" });
       } else {
-        alert(result.message || "Failed to submit. Please try again.");
+        setErrorMessage(result.error || "Failed to submit. Please try again.");
       }
     } catch (err) {
-      console.error("Web3Forms Submission error:", err);
-      alert("An error occurred during form transmission. Please try again later.");
+      console.error("Contact submission error:", err);
+      setErrorMessage("An error occurred during form transmission. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
@@ -137,6 +122,16 @@ export default function ContactPage() {
       name: "LinkedIn Profile",
       url: SOCIAL_CONFIG.linkedin.url,
       icon: LinkedinIcon,
+    },
+    {
+      name: "Hashnode Blog",
+      url: SOCIAL_CONFIG.hashnode.url,
+      icon: BookOpen,
+    },
+    {
+      name: "Email",
+      url: `mailto:${SOCIAL_CONFIG.email}`,
+      icon: Mail,
     },
   ];
 
@@ -222,6 +217,11 @@ export default function ContactPage() {
               <AnimatePresence mode="wait">
                 {!isSuccess ? (
                   <form onSubmit={handleSubmit} className="space-y-4 font-sans">
+                    {errorMessage && (
+                      <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                        {errorMessage}
+                      </p>
+                    )}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <input

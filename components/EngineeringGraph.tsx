@@ -167,15 +167,15 @@ export function EngineeringGraph() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-        <span className="text-xs font-mono text-neutral-500">∿</span>
-        <h2 className="text-lg sm:text-xl font-bold font-mono text-white uppercase tracking-tight">
+      <div className="flex items-center gap-3 border-b border-border pb-3">
+        <span className="text-xs font-mono text-muted-foreground">∿</span>
+        <h2 className="text-lg sm:text-xl font-bold font-mono text-foreground uppercase tracking-tight">
           Engineering Ecosystem
         </h2>
       </div>
 
-      <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/60 overflow-hidden">
-        <p className="text-[11px] font-mono text-neutral-500 mb-3">
+      <div className="p-4 rounded-xl border border-border bg-secondary/60 overflow-hidden">
+        <p className="text-[11px] font-mono text-muted-foreground mb-3">
           Interactive graph — relationships between projects, technologies, and research.
         </p>
 
@@ -253,9 +253,9 @@ export function EngineeringGraph() {
         </svg>
 
         {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 border-t border-neutral-800 pt-3">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 border-t border-border pt-3">
           {Object.entries(GROUP_COLORS).map(([group, color]) => (
-            <span key={group} className="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-500">
+            <span key={group} className="inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground">
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
               {group.charAt(0).toUpperCase() + group.slice(1)}
             </span>

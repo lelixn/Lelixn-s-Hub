@@ -40,11 +40,11 @@ export function DeveloperProfileCard() {
   return (
     <SpotlightCard className="w-full p-6 sm:p-8 space-y-6">
       {/* Profile Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-neutral-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-border">
         <div className="flex items-center gap-4">
           {/* Avatar */}
           <div className="relative flex-shrink-0">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-border bg-secondary">
               <Image
                 src="/pfp.png"
                 alt={personal.name}
@@ -54,31 +54,31 @@ export function DeveloperProfileCard() {
                 className="object-cover"
               />
             </div>
-            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-neutral-950 animate-pulse" />
+            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-primary border-2 border-background animate-pulse" />
           </div>
 
           {/* Profile Info */}
           <div className="space-y-1 font-mono">
             <div className="flex items-center gap-2">
-              <h3 className="text-lg sm:text-xl font-bold text-white uppercase tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold text-foreground uppercase tracking-tight">
                 {personal.name}
               </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded border border-neutral-800 bg-neutral-900 text-neutral-400 font-bold">
+              <span className="text-[10px] px-2 py-0.5 rounded border border-border bg-secondary text-muted-foreground font-bold">
                 v3.0
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm font-semibold text-neutral-300">
+            <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
               {personal.title}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-neutral-400">
-              <span className="inline-flex items-center gap-1 font-medium text-[11px] text-white">
-                <Sparkles className="w-3 h-3 text-neutral-300" /> Available for
+            <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1 font-medium text-[11px] text-foreground">
+                <Sparkles className="w-3 h-3 text-muted-foreground" /> Available for
                 Opportunities
               </span>
               <span className="inline-flex items-center gap-1 text-[11px]">
-                <MapPin className="w-3 h-3 text-neutral-500" /> India
+                <MapPin className="w-3 h-3 text-muted-foreground" /> Bhubaneswar, India
               </span>
             </div>
           </div>
@@ -90,7 +90,7 @@ export function DeveloperProfileCard() {
             href={personal.github.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors no-underline"
+            className="p-2 rounded-lg border border-border bg-secondary text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors no-underline"
             title="GitHub Profile"
           >
             <GithubIcon className="w-4 h-4" />
@@ -99,14 +99,14 @@ export function DeveloperProfileCard() {
             href={personal.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors no-underline"
+            className="p-2 rounded-lg border border-border bg-secondary text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors no-underline"
             title="LinkedIn Profile"
           >
             <LinkedinIcon className="w-4 h-4" />
           </a>
           <a
             href={`mailto:${personal.email}`}
-            className="p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors no-underline"
+            className="p-2 rounded-lg border border-border bg-secondary text-muted-foreground hover:text-foreground hover:border-primary/60 transition-colors no-underline"
             title="Send Email"
           >
             <Mail className="w-4 h-4" />
@@ -116,15 +116,15 @@ export function DeveloperProfileCard() {
 
       {/* Bio & Current Focus */}
       <div className="space-y-3 font-sans">
-        <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
           {personal.shortSummary}
         </p>
 
-        <div className="p-3.5 rounded-lg border border-neutral-800 bg-neutral-900/60 text-xs space-y-1 font-mono">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
+        <div className="p-3.5 rounded-lg border border-border bg-secondary/60 text-xs space-y-1 font-mono">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
             Current Focus
           </span>
-          <p className="text-white text-xs">
+          <p className="text-foreground text-xs">
             Full Stack Web Systems (React, Spring Boot) & Native Mobile App
             Development
           </p>
@@ -132,7 +132,7 @@ export function DeveloperProfileCard() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-1.5 border-b border-neutral-800 pb-2 text-xs font-mono">
+      <div className="flex items-center gap-1.5 border-b border-border pb-2 text-xs font-mono">
         {[
           { id: "overview", label: "Stats Overview" },
           { id: "stack", label: "Core Stack" },
@@ -143,8 +143,8 @@ export function DeveloperProfileCard() {
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? "bg-white text-black font-bold"
-                : "text-neutral-400 hover:text-white hover:bg-neutral-900"
+                ? "bg-primary text-primary-foreground font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
           >
             {tab.label}
@@ -168,13 +168,13 @@ export function DeveloperProfileCard() {
               return (
                 <div
                   key={stat.label}
-                  className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/40 flex flex-col items-center justify-center gap-1 text-center"
+                  className="p-3 rounded-lg border border-border bg-secondary/40 flex flex-col items-center justify-center gap-1 text-center"
                 >
-                  <Icon className="w-3.5 h-3.5 text-neutral-500" />
-                  <span className="text-xs font-bold text-white">
+                  <Icon className="w-3.5 h-3.5 text-muted-foreground" />
+                  <span className="text-xs font-bold text-foreground">
                     {stat.value}
                   </span>
-                  <span className="text-[10px] text-neutral-400">
+                  <span className="text-[10px] text-muted-foreground">
                     {stat.label}
                   </span>
                 </div>
@@ -202,14 +202,14 @@ export function DeveloperProfileCard() {
             ].map((tech) => (
               <div
                 key={tech.name}
-                className="p-2.5 rounded-lg border border-neutral-800 bg-neutral-900/40 flex items-center gap-2"
+                className="p-2.5 rounded-lg border border-border bg-secondary/40 flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-white flex-shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-white truncate">
+                  <p className="text-xs font-bold text-foreground truncate">
                     {tech.name}
                   </p>
-                  <p className="text-[9px] text-neutral-400 truncate">
+                  <p className="text-[9px] text-muted-foreground truncate">
                     {tech.category}
                   </p>
                 </div>
@@ -248,16 +248,16 @@ export function DeveloperProfileCard() {
               return (
                 <div
                   key={idx}
-                  className="p-2.5 rounded-lg border border-neutral-800 bg-neutral-900/40 flex items-center gap-3"
+                  className="p-2.5 rounded-lg border border-border bg-secondary/40 flex items-center gap-3"
                 >
-                  <div className="p-1.5 rounded border border-neutral-800 bg-neutral-900 text-white flex-shrink-0">
+                  <div className="p-1.5 rounded border border-border bg-secondary text-foreground flex-shrink-0">
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-bold text-white text-xs truncate">
+                    <p className="font-bold text-foreground text-xs truncate">
                       {item.title}
                     </p>
-                    <p className="text-[11px] text-neutral-400 truncate">
+                    <p className="text-[11px] text-muted-foreground truncate">
                       {item.subtitle}
                     </p>
                   </div>
@@ -269,19 +269,19 @@ export function DeveloperProfileCard() {
       </AnimatePresence>
 
       {/* Footer Actions */}
-      <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 font-mono">
+      <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border font-mono">
         <a
           href={personal.resumePdfPath}
           download="Lelien_Panda_Resume.pdf"
-          className="px-3.5 py-2 rounded-lg border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 text-xs font-bold flex items-center gap-2 transition-colors no-underline"
+          className="px-3.5 py-2 rounded-lg border border-border bg-secondary hover:bg-secondary text-foreground text-xs font-bold flex items-center gap-2 transition-colors no-underline"
         >
-          <Download className="w-3.5 h-3.5 text-neutral-400" />
+          <Download className="w-3.5 h-3.5 text-muted-foreground" />
           <span>Download PDF</span>
         </a>
 
         <button
           onClick={openResumeModal}
-          className="px-3.5 py-2 rounded-lg border border-white bg-white text-black hover:bg-neutral-200 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer"
+          className="px-3.5 py-2 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer"
         >
           <span>View Resume Modal</span>
           <ExternalLink className="w-3.5 h-3.5" />

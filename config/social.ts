@@ -37,5 +37,5 @@ export const SOCIAL_CONFIG: SocialConfig = {
   },
   email: "lelinpanda35@gmail.com",
   phone: "+91 7735975301",
-  location: "India",
+  location: "Bhubaneswar, India",
 };

@@ -37,10 +37,10 @@ export function ResumeCard({
       <div>
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary/20 group-hover:text-white transition-all duration-300 shadow-sm">
+            <div className="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary/20 group-hover:text-foreground transition-all duration-300 shadow-sm">
               <Icon className="w-5 h-5 transition-transform duration-300 group-hover:rotate-6" />
             </div>
-            <h4 className="text-base font-bold text-white group-hover:text-primary transition-colors">
+            <h4 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
               {title}
             </h4>
           </div>
@@ -63,7 +63,7 @@ export function ResumeCard({
             e.stopPropagation();
             onClick();
           }}
-          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-gradient-to-r hover:from-primary hover:to-accent text-slate-200 hover:text-white border border-white/10 hover:border-transparent text-xs font-semibold tracking-wide transition-all duration-300 shadow-md group/btn"
+          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-gradient-to-r hover:from-primary hover:to-accent text-slate-200 hover:text-foreground border border-white/10 hover:border-transparent text-xs font-semibold tracking-wide transition-all duration-300 shadow-md group/btn"
         >
           <span>{buttonText}</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />

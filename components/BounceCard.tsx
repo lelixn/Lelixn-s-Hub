@@ -17,6 +17,7 @@ export function BounceCard({
 }: BounceCardProps) {
   return (
     <motion.div
+      data-bounce-card="true"
       whileHover={{
         y: -4,
         scale: 1.01,

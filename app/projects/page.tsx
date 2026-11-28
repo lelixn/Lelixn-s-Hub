@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -64,7 +65,7 @@ export default function ProjectsPage() {
               Real GitHub Projects
             </span>
             <span>•</span>
-            <span>4 Systems Active</span>
+            <span>{PROJECTS.length} Recorded Systems</span>
             <span>•</span>
             <span>Zero Fake Stats</span>
           </div>
@@ -79,7 +80,7 @@ export default function ProjectsPage() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg uppercase tracking-wider transition-colors cursor-pointer ${
                   selectedCategory === category
-                    ? "bg-foreground text-background"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground bg-muted/40 hover:text-foreground hover:bg-muted border border-border"
                 }`}
               >
@@ -113,14 +114,16 @@ export default function ProjectsPage() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+                  className="engineering-card rounded-xl border border-border bg-card hover:border-foreground/40 transition-all duration-200 overflow-hidden flex flex-col justify-between group"
                 >
                   <div>
                     <div className="relative overflow-hidden h-56 w-full border-b border-border bg-muted">
-                      <img
+                      <Image
                         src={project.coverImage}
                         alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-102"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-102"
                       />
                       <div className="absolute top-3 left-3 flex gap-2 font-tech">
                         <span className="bg-background/90 border border-border text-foreground text-[10px] px-2.5 py-0.5 rounded font-bold uppercase">

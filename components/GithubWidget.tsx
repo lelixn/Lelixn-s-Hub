@@ -84,15 +84,15 @@ export function GithubWidget() {
     return (
       <SpotlightCard className="p-6 space-y-5 animate-pulse">
         <div className="flex items-center justify-between">
-          <div className="h-5 w-56 bg-neutral-800 rounded" />
-          <div className="h-5 w-24 bg-neutral-800 rounded" />
+          <div className="h-5 w-56 bg-secondary rounded" />
+          <div className="h-5 w-24 bg-secondary rounded" />
         </div>
         <div className="grid grid-cols-3 gap-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-16 bg-neutral-900 rounded border border-neutral-800" />
+            <div key={i} className="h-16 bg-secondary rounded border border-border" />
           ))}
         </div>
-        <div className="h-32 bg-neutral-900 rounded border border-neutral-800" />
+        <div className="h-32 bg-secondary rounded border border-border" />
       </SpotlightCard>
     );
   }
@@ -102,17 +102,17 @@ export function GithubWidget() {
   return (
     <SpotlightCard className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
+      <div className="flex items-center justify-between border-b border-border pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-900">
-            <GithubIcon className="w-4 h-4 text-white" />
+          <div className="p-1.5 rounded-lg border border-border bg-secondary">
+            <GithubIcon className="w-4 h-4 text-foreground" />
           </div>
           <div>
-            <h3 className="text-sm font-bold font-mono text-white uppercase tracking-tight">
+            <h3 className="text-sm font-bold font-mono text-foreground uppercase tracking-tight">
               GitHub — @{personal.github.username}
             </h3>
             {data?.bio && (
-              <p className="text-[11px] font-mono text-neutral-400 mt-0.5">{data.bio}</p>
+              <p className="text-[11px] font-mono text-muted-foreground mt-0.5">{data.bio}</p>
             )}
           </div>
         </div>
@@ -120,7 +120,7 @@ export function GithubWidget() {
           href={personal.github.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-xs font-mono text-neutral-300 hover:text-white transition-colors no-underline"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-secondary hover:bg-secondary text-xs font-mono text-muted-foreground hover:text-foreground transition-colors no-underline"
         >
           <span>Profile</span>
           <ExternalLink className="w-3 h-3" />
@@ -130,23 +130,23 @@ export function GithubWidget() {
       {/* Stats Row */}
       {data && (
         <div className="grid grid-cols-3 gap-3 font-mono">
-          <div className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/60 flex flex-col gap-1">
-            <span className="text-[10px] text-neutral-500 uppercase tracking-wider flex items-center gap-1">
+          <div className="p-3 rounded-lg border border-border bg-secondary/60 flex flex-col gap-1">
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider flex items-center gap-1">
               <FolderGit2 className="w-3 h-3" /> Repositories
             </span>
-            <span className="text-xl font-bold text-white">{data.publicRepos}</span>
+            <span className="text-xl font-bold text-foreground">{data.publicRepos}</span>
           </div>
-          <div className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/60 flex flex-col gap-1">
-            <span className="text-[10px] text-neutral-500 uppercase tracking-wider flex items-center gap-1">
+          <div className="p-3 rounded-lg border border-border bg-secondary/60 flex flex-col gap-1">
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider flex items-center gap-1">
               <Users className="w-3 h-3" /> Followers
             </span>
-            <span className="text-xl font-bold text-white">{data.followers}</span>
+            <span className="text-xl font-bold text-foreground">{data.followers}</span>
           </div>
-          <div className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/60 flex flex-col gap-1">
-            <span className="text-[10px] text-neutral-500 uppercase tracking-wider flex items-center gap-1">
+          <div className="p-3 rounded-lg border border-border bg-secondary/60 flex flex-col gap-1">
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider flex items-center gap-1">
               <GitFork className="w-3 h-3" /> Following
             </span>
-            <span className="text-xl font-bold text-white">{data.following}</span>
+            <span className="text-xl font-bold text-foreground">{data.following}</span>
           </div>
         </div>
       )}
@@ -154,10 +154,10 @@ export function GithubWidget() {
       {/* Contribution Graph */}
       {!graphError && (
         <div className="space-y-2">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <Activity className="w-3 h-3" /> Contribution Activity
           </span>
-          <div className="rounded-lg border border-neutral-800 bg-neutral-900/40 overflow-hidden p-3">
+          <div className="rounded-lg border border-border bg-secondary/40 overflow-hidden p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`https://ghchart.rshah.org/${personal.github.username}`}
@@ -173,7 +173,7 @@ export function GithubWidget() {
       {/* Language Distribution */}
       {langStats.length > 0 && (
         <div className="space-y-2">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground block">
             Language Distribution
           </span>
           {/* Bar */}
@@ -189,12 +189,12 @@ export function GithubWidget() {
           {/* Legend */}
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {langStats.map((l) => (
-              <span key={l.lang} className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-400">
+              <span key={l.lang} className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
                 <span
                   className="w-2 h-2 rounded-full flex-shrink-0"
                   style={{ backgroundColor: getLanguageColor(l.lang) }}
                 />
-                {l.lang} <span className="text-neutral-600">{l.pct}%</span>
+                {l.lang} <span className="text-muted-foreground">{l.pct}%</span>
               </span>
             ))}
           </div>
@@ -203,7 +203,7 @@ export function GithubWidget() {
 
       {/* Pinned Repositories */}
       <div className="space-y-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground block">
           Pinned Repositories
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -213,19 +213,19 @@ export function GithubWidget() {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-800 hover:border-neutral-700 transition-all no-underline block group"
+              className="p-3 rounded-lg border border-border bg-secondary/50 hover:bg-secondary hover:border-primary/40 transition-all no-underline block group"
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-bold text-white font-mono group-hover:underline truncate">
+                <span className="text-xs font-bold text-foreground font-mono group-hover:underline truncate">
                   {repo.name}
                 </span>
-                <FolderGit2 className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
+                <FolderGit2 className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
               </div>
-              <p className="text-[11px] text-neutral-400 leading-relaxed font-sans line-clamp-2">
+              <p className="text-[11px] text-muted-foreground leading-relaxed font-sans line-clamp-2">
                 {repo.description}
               </p>
               {repo.language && (
-                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-neutral-500 font-mono">
+                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground font-mono">
                   <span
                     className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: getLanguageColor(repo.language) }}
@@ -241,7 +241,7 @@ export function GithubWidget() {
       {/* Recent Repositories */}
       {data && data.repos.length > 0 && (
         <div className="space-y-2">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500 block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground block">
             Recent Activity
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono">
@@ -251,26 +251,26 @@ export function GithubWidget() {
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-800 hover:border-neutral-700 transition-all no-underline block group"
+                className="p-3 rounded-lg border border-border bg-secondary/40 hover:bg-secondary hover:border-primary/40 transition-all no-underline block group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white group-hover:underline truncate">
+                  <span className="text-xs font-bold text-foreground group-hover:underline truncate">
                     {repo.name}
                   </span>
                   {repo.stars > 0 && (
-                    <span className="text-[11px] text-neutral-400 flex items-center gap-1 flex-shrink-0">
-                      <Star className="w-3 h-3 fill-neutral-400" />
+                    <span className="text-[11px] text-muted-foreground flex items-center gap-1 flex-shrink-0">
+                      <Star className="w-3 h-3 fill-muted-foreground" />
                       {repo.stars}
                     </span>
                   )}
                 </div>
                 {repo.description && (
-                  <p className="text-[11px] text-neutral-400 line-clamp-1 mt-1 font-sans font-light">
+                  <p className="text-[11px] text-muted-foreground line-clamp-1 mt-1 font-sans font-light">
                     {repo.description}
                   </p>
                 )}
                 {repo.language && (
-                  <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-neutral-500">
+                  <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-muted-foreground">
                     <span
                       className="w-1.5 h-1.5 rounded-full"
                       style={{ backgroundColor: getLanguageColor(repo.language) }}

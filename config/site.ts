@@ -8,11 +8,11 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "Lelin Panda",
-  title: "Lelin Panda | Full Stack Engineer & System Builder",
-  description: "Portfolio of Lelin Panda, a software engineer crafting high-performance web applications, modern developer tools, and scalable backend systems.",
+  name: "Lelien Panda",
+  title: "Lelien Panda | Full Stack Engineer & System Builder",
+  description: "Portfolio of Lelien Panda, a software engineer crafting high-performance web applications, modern developer tools, and scalable backend systems.",
   url: "https://lelinpanda.dev",
-  author: "Lelin Panda",
+  author: "Lelien Panda",
   navLinks: [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },

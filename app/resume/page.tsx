@@ -28,13 +28,13 @@ export default function ResumePage() {
 
         {/* Header */}
         <header className="space-y-4">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
             Resume
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white font-mono uppercase">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground font-mono uppercase">
             Resume &amp; Credentials
           </h1>
-          <p className="text-sm sm:text-base text-neutral-400 font-sans font-light max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-muted-foreground font-sans font-light max-w-2xl leading-relaxed">
             A structured view of experience, education, skills, and certificates. Download the
             verified PDF for ATS-friendly review.
           </p>
@@ -43,7 +43,7 @@ export default function ResumePage() {
             <a
               href={personal.resumePdfPath}
               download="Lelien_Panda_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white bg-white text-black hover:bg-neutral-200 text-xs font-mono font-bold transition-colors no-underline"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-accent/90 text-xs font-mono font-bold transition-colors no-underline"
             >
               <Download className="w-4 h-4" />
               <span>Download PDF</span>
@@ -52,16 +52,16 @@ export default function ResumePage() {
               href={personal.resumePdfPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-neutral-200 text-xs font-mono font-bold transition-colors no-underline"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-mono font-bold transition-colors no-underline"
             >
-              <ExternalLink className="w-4 h-4 text-neutral-400" />
+              <ExternalLink className="w-4 h-4 text-muted-foreground" />
               <span>Open PDF</span>
             </a>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-neutral-800 bg-neutral-950 hover:bg-neutral-900 text-neutral-200 text-xs font-mono font-bold transition-colors no-underline"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card hover:bg-secondary text-foreground text-xs font-mono font-bold transition-colors no-underline"
             >
-              <FileText className="w-4 h-4 text-neutral-400" />
+              <FileText className="w-4 h-4 text-muted-foreground" />
               <span>View Projects</span>
             </Link>
           </div>
@@ -74,9 +74,9 @@ export default function ResumePage() {
 
             {/* Experience */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">01</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">01</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Experience
                 </h2>
               </div>
@@ -85,23 +85,23 @@ export default function ResumePage() {
                 {experience.map((exp) => (
                   <div
                     key={`${exp.role}-${exp.company}`}
-                    className="p-5 rounded-xl border border-neutral-800 bg-neutral-950 space-y-3"
+                    className="p-5 rounded-xl border border-border bg-card space-y-3"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="space-y-0.5">
-                        <p className="text-sm font-bold text-white font-mono">
+                        <p className="text-sm font-bold text-foreground font-mono">
                           {exp.role}{" "}
-                          <span className="text-neutral-400 font-normal">@ {exp.company}</span>
+                          <span className="text-muted-foreground font-normal">@ {exp.company}</span>
                         </p>
-                        <p className="text-xs font-mono text-neutral-500">{exp.location}</p>
+                        <p className="text-xs font-mono text-muted-foreground">{exp.location}</p>
                       </div>
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900 text-xs font-mono text-neutral-300 w-fit">
-                        <Briefcase className="w-3.5 h-3.5 text-neutral-400" />
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary text-xs font-mono text-muted-foreground w-fit">
+                        <Briefcase className="w-3.5 h-3.5 text-muted-foreground" />
                         <span>{exp.period}</span>
                       </span>
                     </div>
 
-                    <ul className="space-y-2 text-xs text-neutral-300 font-sans leading-relaxed">
+                    <ul className="space-y-2 text-xs text-muted-foreground font-sans leading-relaxed">
                       {exp.highlights.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -113,9 +113,9 @@ export default function ResumePage() {
 
             {/* Education */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">02</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">02</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Education
                 </h2>
               </div>
@@ -124,24 +124,24 @@ export default function ResumePage() {
                 {education.map((edu) => (
                   <div
                     key={`${edu.degree}-${edu.institution}`}
-                    className="p-5 rounded-xl border border-neutral-800 bg-neutral-950 space-y-3"
+                    className="p-5 rounded-xl border border-border bg-card space-y-3"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-white font-mono">{edu.degree}</p>
-                        <p className="text-xs text-neutral-400 font-mono">{edu.institution}</p>
+                        <p className="text-sm font-bold text-foreground font-mono">{edu.degree}</p>
+                        <p className="text-xs text-muted-foreground font-mono">{edu.institution}</p>
                       </div>
                       <div className="flex flex-col sm:items-end gap-1 font-mono">
-                        <span className="text-xs text-neutral-500">{edu.period}</span>
-                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-800 bg-neutral-900 text-xs text-neutral-300 w-fit">
-                          <GraduationCap className="w-3.5 h-3.5 text-neutral-400" />
+                        <span className="text-xs text-muted-foreground">{edu.period}</span>
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary text-xs text-muted-foreground w-fit">
+                          <GraduationCap className="w-3.5 h-3.5 text-muted-foreground" />
                           <span>CGPA: {edu.cgpa}</span>
                         </span>
                       </div>
                     </div>
 
                     {edu.details && (
-                      <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                      <p className="text-xs text-muted-foreground leading-relaxed font-sans">
                         {edu.details}
                       </p>
                     )}
@@ -152,20 +152,20 @@ export default function ResumePage() {
 
             {/* ── CERTIFICATES GALLERY ───────────────────────── */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">03</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">03</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Certificates
                 </h2>
               </div>
 
               {CERTIFICATES.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-3 p-10 rounded-xl border border-dashed border-neutral-800 bg-neutral-950/40 text-center">
-                  <Medal className="w-8 h-8 text-neutral-700" />
-                  <p className="text-sm font-mono text-neutral-500">
+                <div className="flex flex-col items-center justify-center gap-3 p-10 rounded-xl border border-dashed border-border bg-card/40 text-center">
+                  <Medal className="w-8 h-8 text-muted-foreground" />
+                  <p className="text-sm font-mono text-muted-foreground">
                     Certificates will appear here as they are earned.
                   </p>
-                  <p className="text-[11px] font-mono text-neutral-700">
+                  <p className="text-[11px] font-mono text-muted-foreground">
                     Currently pursuing AWS Cloud Practitioner &amp; related credentials.
                   </p>
                 </div>
@@ -177,9 +177,9 @@ export default function ResumePage() {
                       href={cert.credentialUrl ?? cert.imagePath}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group rounded-xl border border-neutral-800 bg-neutral-950 hover:border-neutral-700 transition-colors overflow-hidden no-underline"
+                      className="group rounded-xl border border-border bg-card hover:border-primary/40 transition-colors overflow-hidden no-underline"
                     >
-                      <div className="aspect-[4/3] bg-neutral-900 overflow-hidden">
+                      <div className="aspect-[4/3] bg-secondary overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={cert.imagePath}
@@ -189,11 +189,11 @@ export default function ResumePage() {
                       </div>
                       <div className="p-4 space-y-1.5">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-sm font-bold text-white font-mono">{cert.title}</p>
-                          <ExternalLink className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-300 transition-colors flex-shrink-0 mt-0.5" />
+                          <p className="text-sm font-bold text-foreground font-mono">{cert.title}</p>
+                          <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-muted-foreground transition-colors flex-shrink-0 mt-0.5" />
                         </div>
-                        <p className="text-xs text-neutral-400 font-mono">{cert.issuer}</p>
-                        <p className="text-[11px] text-neutral-500 font-mono">{cert.issuedAt}</p>
+                        <p className="text-xs text-muted-foreground font-mono">{cert.issuer}</p>
+                        <p className="text-[11px] text-muted-foreground font-mono">{cert.issuedAt}</p>
                       </div>
                     </a>
                   ))}
@@ -207,9 +207,9 @@ export default function ResumePage() {
 
             {/* Skills Snapshot */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">04</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">04</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Skills
                 </h2>
               </div>
@@ -218,11 +218,11 @@ export default function ResumePage() {
                 {skills.map((group) => (
                   <div
                     key={group.category}
-                    className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 space-y-2.5"
+                    className="p-4 rounded-xl border border-border bg-card space-y-2.5"
                   >
                     <div className="flex items-center gap-2">
-                      <Code2 className="w-3.5 h-3.5 text-neutral-500" />
-                      <p className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-bold">
+                      <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
+                      <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-bold">
                         {group.category}
                       </p>
                     </div>
@@ -230,7 +230,7 @@ export default function ResumePage() {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="px-2.5 py-1 text-xs font-mono rounded-md border border-neutral-800 bg-neutral-900 text-neutral-300"
+                          className="px-2.5 py-1 text-xs font-mono rounded-md border border-border bg-secondary text-muted-foreground"
                         >
                           {item}
                         </span>
@@ -243,9 +243,9 @@ export default function ResumePage() {
 
             {/* Key Projects */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">05</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">05</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Key Projects
                 </h2>
               </div>
@@ -254,21 +254,21 @@ export default function ResumePage() {
                 {projects.map((p) => (
                   <div
                     key={p.id}
-                    className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 space-y-2"
+                    className="p-4 rounded-xl border border-border bg-card space-y-2"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-white font-mono truncate">{p.title}</p>
-                        <p className="text-xs font-mono text-neutral-400">{p.subtitle}</p>
+                        <p className="text-sm font-bold text-foreground font-mono truncate">{p.title}</p>
+                        <p className="text-xs font-mono text-muted-foreground">{p.subtitle}</p>
                       </div>
                       <Link
                         href={`/projects/${p.id}`}
-                        className="text-xs font-mono text-neutral-400 hover:text-white no-underline whitespace-nowrap transition-colors"
+                        className="text-xs font-mono text-muted-foreground hover:text-foreground no-underline whitespace-nowrap transition-colors"
                       >
                         Details →
                       </Link>
                     </div>
-                    <p className="text-xs text-neutral-300 leading-relaxed font-sans font-light">
+                    <p className="text-xs text-muted-foreground leading-relaxed font-sans font-light">
                       {p.description}
                     </p>
                   </div>
@@ -278,21 +278,21 @@ export default function ResumePage() {
 
             {/* Availability */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-                <span className="text-xs font-mono text-neutral-500">06</span>
-                <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+              <div className="flex items-center gap-3 border-b border-border pb-3">
+                <span className="text-xs font-mono text-muted-foreground">06</span>
+                <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
                   Availability
                 </h2>
               </div>
 
-              <div className="p-5 rounded-xl border border-neutral-800 bg-neutral-950 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-neutral-300">
-                  <Award className="w-4 h-4 text-neutral-400" />
+              <div className="p-5 rounded-xl border border-border bg-card space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                  <Award className="w-4 h-4 text-muted-foreground" />
                   <span>Open to full-time and internship opportunities.</span>
                 </div>
                 <a
                   href={`mailto:${personal.email}`}
-                  className="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg border border-white bg-white text-black hover:bg-neutral-200 text-xs font-mono font-bold transition-colors no-underline"
+                  className="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg border border-primary bg-primary text-primary-foreground hover:bg-accent/90 text-xs font-mono font-bold transition-colors no-underline"
                 >
                   {personal.email}
                 </a>

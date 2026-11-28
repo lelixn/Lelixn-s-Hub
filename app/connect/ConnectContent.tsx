@@ -112,7 +112,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: SOCIAL_CONFIG.github.url,
     action: "View Profile",
     icon: GithubIcon,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
   {
     name: "LinkedIn",
@@ -121,7 +121,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: SOCIAL_CONFIG.linkedin.url,
     action: "Connect",
     icon: LinkedinIcon,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
   {
     name: "Resume",
@@ -130,7 +130,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: RESUME_DATA.personal.resumePdfPath,
     action: "Download",
     icon: FileText,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
     download: true,
   },
   {
@@ -140,7 +140,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: `mailto:${SOCIAL_CONFIG.email}`,
     action: "Send Email",
     icon: Mail,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
   {
     name: "LeetCode",
@@ -149,7 +149,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: "https://leetcode.com/lelixn",
     action: "View Profile",
     icon: LeetCodeIcon,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
   {
     name: "HackerRank",
@@ -158,7 +158,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: "https://hackerrank.com/profile/lelinpanda35",
     action: "View Profile",
     icon: HackerRankIcon,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
   {
     name: "CodeChef",
@@ -167,7 +167,7 @@ const DEV_PRESENCE: DevPresenceItem[] = [
     url: "https://www.codechef.com/users/lelixn",
     action: "View Profile",
     icon: CodeChefIcon,
-    accent: "border-neutral-700 hover:border-neutral-500",
+    accent: "border-border hover:border-primary/40",
   },
 ];
 
@@ -246,47 +246,47 @@ export function ConnectContent() {
         className="max-w-5xl mx-auto space-y-20 md:space-y-24"
       >
         <motion.section variants={itemVariants} className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-neutral-800 bg-neutral-900 text-neutral-400 text-[11px] font-mono uppercase tracking-[0.18em]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-border bg-secondary text-muted-foreground text-[11px] font-mono uppercase tracking-[0.18em]">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Connect</span>
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.05]">
               Let&apos;s Build Something
               <br />
-              <span className="text-neutral-400">Great Together.</span>
+              <span className="text-muted-foreground">Great Together.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-400 font-sans font-light leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-muted-foreground font-sans font-light leading-relaxed max-w-2xl">
               Software engineer focused on clean architecture, type-safe systems, and high-performance
               web applications. Open to roles, projects, and meaningful collaborations.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 space-y-1.5">
-              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
+              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Availability</span>
               </div>
-              <p className="text-sm font-bold text-white font-mono">Open for Opportunities</p>
+              <p className="text-sm font-bold text-foreground font-mono">Open for Opportunities</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 space-y-1.5">
-              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
+              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                 <MapPin className="w-3 h-3" />
                 <span>Location</span>
               </div>
-              <p className="text-sm font-bold text-white font-mono">India · Remote-Friendly</p>
+              <p className="text-sm font-bold text-foreground font-mono">India · Remote-Friendly</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 space-y-1.5">
-              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-1.5">
+              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                 <Clock className="w-3 h-3" />
                 <span>Response Time</span>
               </div>
-              <p className="text-sm font-bold text-white font-mono">
+              <p className="text-sm font-bold text-foreground font-mono">
                 {localTime ? `${localTime} · ` : ""}Within 24h
               </p>
             </div>
@@ -294,9 +294,9 @@ export function ConnectContent() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-            <span className="text-xs font-mono text-neutral-500">01</span>
-            <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+          <div className="flex items-center gap-3 border-b border-border pb-3">
+            <span className="text-xs font-mono text-muted-foreground">01</span>
+            <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
               Developer Presence
             </h2>
           </div>
@@ -312,29 +312,29 @@ export function ConnectContent() {
                   key={presence.name}
                   href={presence.url}
                   {...linkProps}
-                  className={`group p-5 rounded-xl border bg-neutral-950 space-y-4 transition-all duration-200 no-underline ${presence.accent}`}
+                  className={`group p-5 rounded-xl border bg-card space-y-4 transition-all duration-200 no-underline ${presence.accent}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 group-hover:text-white transition-colors">
+                    <div className="p-2 rounded-lg border border-border bg-secondary text-muted-foreground group-hover:text-foreground transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-400 transition-colors" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-muted-foreground transition-colors" />
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-baseline gap-2">
-                      <h3 className="text-sm font-bold text-white font-mono">{presence.name}</h3>
-                      <span className="text-[10px] text-neutral-500 font-mono truncate">
+                      <h3 className="text-sm font-bold text-foreground font-mono">{presence.name}</h3>
+                      <span className="text-[10px] text-muted-foreground font-mono truncate">
                         {presence.handle}
                       </span>
                     </div>
-                    <p className="text-xs text-neutral-400 leading-relaxed font-sans font-light">
+                    <p className="text-xs text-muted-foreground leading-relaxed font-sans font-light">
                       {presence.description}
                     </p>
                   </div>
 
                   <div className="pt-1">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 text-[11px] font-mono font-bold text-neutral-200 group-hover:bg-neutral-800 group-hover:text-white transition-colors">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-secondary text-[11px] font-mono font-bold text-foreground group-hover:bg-secondary group-hover:text-primary transition-colors">
                       {presence.action}
                       {presence.download ? <Download className="w-3 h-3" /> : null}
                     </span>
@@ -346,9 +346,9 @@ export function ConnectContent() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-            <span className="text-xs font-mono text-neutral-500">02</span>
-            <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+          <div className="flex items-center gap-3 border-b border-border pb-3">
+            <span className="text-xs font-mono text-muted-foreground">02</span>
+            <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
               Open To
             </h2>
           </div>
@@ -359,17 +359,17 @@ export function ConnectContent() {
               return (
                 <div
                   key={item.label}
-                  className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 flex items-start gap-3 hover:border-neutral-700 transition-colors"
+                  className="p-4 rounded-xl border border-border bg-card flex items-start gap-3 hover:border-border transition-colors"
                 >
-                  <div className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 flex-shrink-0">
+                  <div className="p-1.5 rounded-lg border border-border bg-secondary text-muted-foreground flex-shrink-0">
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3 h-3 text-emerald-500 flex-shrink-0" />
-                      <p className="text-sm font-bold text-white font-mono">{item.label}</p>
+                      <p className="text-sm font-bold text-foreground font-mono">{item.label}</p>
                     </div>
-                    <p className="text-[11px] text-neutral-500 leading-snug font-sans font-light">
+                    <p className="text-[11px] text-muted-foreground leading-snug font-sans font-light">
                       {item.description}
                     </p>
                   </div>
@@ -380,14 +380,14 @@ export function ConnectContent() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-            <span className="text-xs font-mono text-neutral-500">03</span>
-            <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+          <div className="flex items-center gap-3 border-b border-border pb-3">
+            <span className="text-xs font-mono text-muted-foreground">03</span>
+            <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
               Developer Passport
             </h2>
           </div>
 
-          <div className="relative p-6 sm:p-8 rounded-2xl border border-neutral-700 bg-gradient-to-br from-neutral-950 via-neutral-950 to-neutral-900 overflow-hidden">
+          <div className="relative p-6 sm:p-8 rounded-2xl border border-border bg-gradient-to-br from-card via-card to-secondary overflow-hidden">
             <div
               className="absolute inset-0 opacity-[0.04] pointer-events-none"
               style={{
@@ -400,7 +400,7 @@ export function ConnectContent() {
 
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4 flex lg:block justify-center">
-                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-neutral-700 bg-neutral-900 flex-shrink-0">
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-border bg-secondary flex-shrink-0">
                   <Image
                     src={PROFILE_CONFIG.profilePicture}
                     alt={PROFILE_CONFIG.name}
@@ -409,39 +409,39 @@ export function ConnectContent() {
                     sizes="(max-width: 1024px) 128px, 128px"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-neutral-950 animate-pulse" />
+                  <span className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-background animate-pulse" />
                 </div>
               </div>
 
               <div className="lg:col-span-8 space-y-5 font-mono">
                 <div className="space-y-1 text-center lg:text-left">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight uppercase">
                     {PROFILE_CONFIG.name}
                   </h3>
-                  <p className="text-sm text-neutral-400 font-semibold">{PROFILE_CONFIG.role}</p>
+                  <p className="text-sm text-muted-foreground font-semibold">{PROFILE_CONFIG.role}</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-0.5">
-                    <span className="text-[9px] uppercase tracking-wider text-neutral-500 block">
+                  <div className="p-3 rounded-xl border border-border bg-card/80 space-y-0.5">
+                    <span className="text-[9px] uppercase tracking-wider text-muted-foreground block">
                       Country
                     </span>
-                    <p className="text-xs font-bold text-white">🇮🇳 {SOCIAL_CONFIG.location}</p>
+                    <p className="text-xs font-bold text-foreground">🇮🇳 {SOCIAL_CONFIG.location}</p>
                   </div>
-                  <div className="p-3 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-0.5">
-                    <span className="text-[9px] uppercase tracking-wider text-neutral-500 block">
+                  <div className="p-3 rounded-xl border border-border bg-card/80 space-y-0.5">
+                    <span className="text-[9px] uppercase tracking-wider text-muted-foreground block">
                       Primary Stack
                     </span>
-                    <p className="text-xs font-bold text-white">TS · React · Node</p>
+                    <p className="text-xs font-bold text-foreground">TS · React · Node</p>
                   </div>
-                  <div className="p-3 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-0.5">
-                    <span className="text-[9px] uppercase tracking-wider text-neutral-500 block">
+                  <div className="p-3 rounded-xl border border-border bg-card/80 space-y-0.5">
+                    <span className="text-[9px] uppercase tracking-wider text-muted-foreground block">
                       Years Learning
                     </span>
-                    <p className="text-xs font-bold text-white">{PROFILE_CONFIG.stats.yearsCoding}</p>
+                    <p className="text-xs font-bold text-foreground">{PROFILE_CONFIG.stats.yearsCoding}</p>
                   </div>
-                  <div className="p-3 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-0.5">
-                    <span className="text-[9px] uppercase tracking-wider text-neutral-500 block">
+                  <div className="p-3 rounded-xl border border-border bg-card/80 space-y-0.5">
+                    <span className="text-[9px] uppercase tracking-wider text-muted-foreground block">
                       Status
                     </span>
                     <p className="text-xs font-bold text-emerald-400 flex items-center gap-1">
@@ -451,11 +451,11 @@ export function ConnectContent() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-neutral-800 bg-neutral-950/80 space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-bold">
+                <div className="p-4 rounded-xl border border-border bg-card/80 space-y-1.5">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">
                     Current Mission
                   </span>
-                  <p className="text-sm text-neutral-200 font-sans font-light leading-relaxed">
+                  <p className="text-sm text-foreground font-sans font-light leading-relaxed">
                     {PROFILE_CONFIG.currentMission.description}
                   </p>
                 </div>
@@ -464,14 +464,14 @@ export function ConnectContent() {
                   <a
                     href={RESUME_DATA.personal.resumePdfPath}
                     download="Lelien_Panda_Resume.pdf"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white bg-white text-black text-xs font-bold hover:bg-neutral-200 transition-colors no-underline"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary bg-primary text-primary-foreground text-xs font-bold hover:bg-accent/90 transition-colors no-underline"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Resume</span>
                   </a>
                   <Link
                     href="/resume"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-100 text-xs font-bold hover:bg-neutral-800 transition-colors no-underline"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-secondary text-foreground text-xs font-bold hover:bg-secondary transition-colors no-underline"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>View Full Resume</span>
@@ -483,9 +483,9 @@ export function ConnectContent() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-neutral-800 pb-3">
-            <span className="text-xs font-mono text-neutral-500">04</span>
-            <h2 className="text-xl font-bold font-mono text-white uppercase tracking-tight">
+          <div className="flex items-center gap-3 border-b border-border pb-3">
+            <span className="text-xs font-mono text-muted-foreground">04</span>
+            <h2 className="text-xl font-bold font-mono text-foreground uppercase tracking-tight">
               Beyond Engineering
             </h2>
           </div>
@@ -496,12 +496,12 @@ export function ConnectContent() {
               return (
                 <div
                   key={item.label}
-                  className="p-4 rounded-xl border border-neutral-800 bg-neutral-950 flex flex-col items-center gap-2 text-center hover:border-neutral-700 hover:bg-neutral-900/40 transition-colors"
+                  className="p-4 rounded-xl border border-border bg-card flex flex-col items-center gap-2 text-center hover:border-border hover:bg-secondary/40 transition-colors"
                 >
-                  <div className="p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-400">
+                  <div className="p-2 rounded-lg border border-border bg-secondary text-muted-foreground">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-bold text-neutral-300 font-mono">
+                  <span className="text-[11px] font-bold text-muted-foreground font-mono">
                     {item.label}
                   </span>
                 </div>
@@ -511,7 +511,7 @@ export function ConnectContent() {
         </motion.section>
 
         <motion.section variants={itemVariants} className="pb-6">
-          <div className="relative p-8 sm:p-12 rounded-2xl border border-neutral-800 bg-neutral-950 overflow-hidden text-center">
+          <div className="relative p-8 sm:p-12 rounded-2xl border border-border bg-card overflow-hidden text-center">
             <div
               className="absolute inset-0 opacity-[0.035] pointer-events-none"
               style={{
@@ -522,13 +522,13 @@ export function ConnectContent() {
             />
 
             <div className="relative space-y-5 max-w-2xl mx-auto">
-              <MessageCircle className="w-8 h-8 text-neutral-500 mx-auto" />
+              <MessageCircle className="w-8 h-8 text-muted-foreground mx-auto" />
 
               <div className="space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
                   Interested in working together?
                 </h2>
-                <p className="text-sm sm:text-base text-neutral-400 font-sans font-light">
+                <p className="text-sm sm:text-base text-muted-foreground font-sans font-light">
                   Whether it&apos;s a role, a project, or an idea — let&apos;s connect and build
                   something worth building.
                 </p>
@@ -537,7 +537,7 @@ export function ConnectContent() {
               <div className="flex flex-wrap justify-center gap-3 pt-3 font-mono">
                 <a
                   href={`mailto:${SOCIAL_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white bg-white text-black text-xs font-bold hover:bg-neutral-200 transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary bg-primary text-primary-foreground text-xs font-bold hover:bg-accent/90 transition-colors no-underline"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Email</span>
@@ -546,7 +546,7 @@ export function ConnectContent() {
                   href={SOCIAL_CONFIG.github.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-100 text-xs font-bold hover:bg-neutral-800 transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-secondary text-foreground text-xs font-bold hover:bg-secondary transition-colors no-underline"
                 >
                   <GithubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
@@ -555,7 +555,7 @@ export function ConnectContent() {
                   href={SOCIAL_CONFIG.linkedin.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-100 text-xs font-bold hover:bg-neutral-800 transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-secondary text-foreground text-xs font-bold hover:bg-secondary transition-colors no-underline"
                 >
                   <LinkedinIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn</span>
@@ -563,7 +563,7 @@ export function ConnectContent() {
                 <a
                   href={RESUME_DATA.personal.resumePdfPath}
                   download="Lelien_Panda_Resume.pdf"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-100 text-xs font-bold hover:bg-neutral-800 transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-secondary text-foreground text-xs font-bold hover:bg-secondary transition-colors no-underline"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Resume</span>
