@@ -18,6 +18,7 @@ import { CertificationsSection } from "@/components/CertificationsSection";
 import { AchievementTicker } from "@/components/AchievementTicker";
 import { TerminalInteraction } from "@/components/TerminalInteraction";
 import { HeroMotion } from "@/components/HeroMotion";
+import { MuseCompanion } from "@/components/muse/MuseCompanion";
 import { GithubIcon } from "@/components/icons";
 import {
   FileText,
@@ -64,9 +65,10 @@ export default function Home() {
     <div className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-12 sm:space-y-16">
       {/* HERO */}
       <HeroMotion>
-      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
+      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-stretch pt-2">
         {/* Left */}
-        <div className="lg:col-span-6 space-y-6 relative z-10">
+        <div className="lg:col-span-6 flex flex-col lg:justify-between gap-6 relative z-10">
+          <div className="space-y-6">
           <ScrollReveal direction="up" delay={0.05}>
             <div data-hero-gsap="eyebrow" className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary text-xs font-mono text-muted-foreground">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -137,6 +139,14 @@ export default function Home() {
                   <span>Contact Me</span>
                 </a>
               </MagneticButton>
+            </div>
+          </ScrollReveal>
+          </div>
+
+          {/* MUSE — miniature 3D developer companion */}
+          <ScrollReveal direction="up" delay={0.34}>
+            <div className="pt-2 lg:pt-4">
+              <MuseCompanion />
             </div>
           </ScrollReveal>
         </div>

@@ -9,7 +9,7 @@ export function Footer() {
   const { personal } = RESUME_DATA;
 
   return (
-    <footer id="contact" className="border-t border-border bg-card py-16 px-4 sm:px-6 lg:px-8 text-muted-foreground">
+    <footer id="contact" className="relative z-10 border-t border-border bg-card/45 backdrop-blur-[1px] py-16 px-4 sm:px-6 lg:px-8 text-muted-foreground">
       <div className="max-w-6xl mx-auto space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           

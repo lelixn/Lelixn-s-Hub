@@ -6,6 +6,7 @@ import { PROJECTS } from "@/content/projects";
 import { PROFILE_CONFIG } from "@/config/profile";
 import { SOCIAL_CONFIG } from "@/config/social";
 import { GithubIcon } from "@/components/icons";
+import { dispatchMuseEvent } from "@/components/muse/museEvents";
 import { Send, Terminal as TerminalIcon } from "lucide-react";
 
 interface Line {
@@ -19,6 +20,44 @@ function runCommand(cmd: string): string[] {
   const c = cmd.trim().toLowerCase();
   if (c === "") return [];
   if (c === "clear") return ["__CLEAR__"];
+  if (c === "hello muse") {
+    dispatchMuseEvent({
+      type: "hello",
+      message: "At your service, developer.",
+    });
+    return ["At your service, developer."];
+  }
+  if (c === "muse") {
+    dispatchMuseEvent({
+      type: "ping",
+      message: "MUSE Mark LXXXV standing by.",
+    });
+    return [
+      "MUSE.exe — Mark LXXXV Developer Companion",
+      "Type 'hello muse' or 'muse help' to interact.",
+    ];
+  }
+  if (c === "muse status") {
+    dispatchMuseEvent({
+      type: "status",
+      message: "Core stable. All modules online.",
+    });
+    return [
+      "MODEL:   MARK LXXXV",
+      "STATUS:  ONLINE",
+      "CORE:    STABLE",
+      "SYSTEMS: Cursor Tracking / Repulsor Module / Portfolio Assistant",
+    ];
+  }
+  if (c === "muse help") {
+    return [
+      "MUSE commands:",
+      "  hello muse   - greet MUSE & trigger repulsor",
+      "  muse         - companion overview",
+      "  muse status  - show illustrative unit status",
+      "  muse help    - list MUSE commands",
+    ];
+  }
   if (c === "help") {
     return [
       "Available commands:",
@@ -27,6 +66,7 @@ function runCommand(cmd: string): string[] {
       "  stack      - technical stack",
       "  github     - GitHub profile",
       "  contact    - contact details",
+      "  muse help  - interact with MUSE.exe",
       "  clear      - clear terminal",
       "  help       - show this help",
     ];

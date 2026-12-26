@@ -4,8 +4,7 @@ import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ResumeProvider } from "@/components/ResumeContext";
-import { NoiseBackground } from "@/components/reactbits/NoiseBackground";
-import { CadCrosshair } from "@/components/CadCrosshair";
+import { EngineeringCanvas } from "@/components/background/EngineeringCanvas";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -20,11 +19,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <ResumeProvider>
       <div className="min-h-screen flex flex-col bg-background text-foreground relative">
-        {/* Monochrome Noise & Grid Background */}
-        <NoiseBackground />
-
-        {/* Technical CAD Measurement Crosshair */}
-        <CadCrosshair />
+        {/* Interactive Engineering Grid & Lime Cursor Field */}
+        <EngineeringCanvas />
 
         {/* Scroll Progress Bar */}
         <motion.div
